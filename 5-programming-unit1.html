@@ -1,0 +1,2670 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060a13">
+<link rel="icon" href="data:,">
+<title>البرمجة والذكاء الاصطناعي — الوحدة الأولى: تكنولوجيا المعلومات والمجتمع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060a13; --bg2:#0a1120; --panel:#0e1729; --panel2:#111e35; --line:#1e2f4d;
+  --ink:#eef4ff; --muted:#a9bcd8; --dim:#7d90b0;
+  --cyan:#22d3ee; --lime:#a3e635; --amber:#fbbf24; --pink:#fb7185; --violet:#a78bfa; --orange:#fb923c;
+  --good:#34d399; --bad:#fb7185;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:
+  radial-gradient(900px 480px at 85% -80px, rgba(34,211,238,.16), transparent 60%),
+  radial-gradient(760px 420px at 0% 320px, rgba(167,139,250,.12), transparent 60%),
+  linear-gradient(180deg,var(--bg),var(--bg2) 40%,var(--bg));
+  color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.85;font-size:17px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+h1,h2,h3,h4{font-family:"Cairo",sans-serif;line-height:1.35;margin:0}
+p{margin:.45em 0}
+a{color:var(--cyan)}
+button{font-family:inherit;cursor:pointer;min-height:40px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 70px}
+.mono{font-family:"JetBrains Mono",monospace;direction:ltr;unicode-bidi:embed}
+/* progress */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(6,10,19,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:transform .25s ease}
+.topbar.hide{transform:translateY(-110%)}
+.topbar-in{max-width:1080px;margin:0 auto;padding:7px 16px;display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.topbar .t{font-family:"Cairo";font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar{flex:1;min-width:60px;height:10px;background:#12203a;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.pfill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--lime));border-radius:99px;transition:width .5s}
+.ppct{font-family:"JetBrains Mono";font-size:13px;color:var(--lime);min-width:38px;text-align:center}
+#navtoggle{display:none;background:var(--panel);color:var(--cyan);border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:800;font-family:"Cairo";min-height:34px;white-space:nowrap}
+nav.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 8px;max-width:1080px;margin:0 auto}
+nav.chips a{text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13.5px;font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+nav.chips a:hover{border-color:var(--cyan);color:var(--cyan)}
+[id]{scroll-margin-top:64px}
+@media(max-width:760px){
+  .topbar-in{padding:7px 12px;gap:8px}
+  .topbar .t{display:none}
+  #navtoggle{display:inline-flex;align-items:center}
+  nav.chips{display:none;position:absolute;top:100%;inset-inline:0;background:rgba(6,10,19,.97);border-bottom:1px solid var(--line);padding:12px;box-shadow:0 18px 30px rgba(0,0,0,.5)}
+  nav.chips.open{display:flex}
+  nav.chips a{min-height:40px;padding:8px 14px;font-size:14.5px}
+  [id]{scroll-margin-top:56px}
+}
+/* hero */
+.hero{padding:44px 0 8px;text-align:center}
+.kicker{display:inline-block;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.45);color:var(--cyan);border-radius:99px;padding:4px 16px;font-weight:700;font-size:14px}
+.hero h1{font-size:clamp(38px,8vw,68px);font-weight:900;margin:14px 0 4px;color:#fff;
+  text-shadow:0 2px 0 #155e75,0 4px 0 #0e7490,0 6px 0 #164e63,0 10px 26px rgba(34,211,238,.35)}
+.hero .sub{font-size:clamp(18px,3.4vw,24px);color:var(--muted);max-width:760px;margin:10px auto}
+.hero .sub b{color:var(--amber)}
+.map3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0 6px;text-align:right}
+@media(max-width:760px){.map3{grid-template-columns:1fr}}
+.mapcard{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:18px;position:relative;overflow:hidden}
+.mapcard::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--ac,var(--cyan))}
+.mapcard .num{font-family:"JetBrains Mono";color:var(--ac,var(--cyan));font-weight:700;font-size:14px}
+.mapcard h3{font-size:21px;margin:4px 0}
+.mapcard .mq{font-family:"Cairo";font-weight:800;font-size:19px;color:var(--ac,var(--cyan))}
+.mapcard p{color:var(--muted);font-size:15.5px}
+.mapcard a{display:inline-flex;align-items:center;min-height:36px;font-weight:700;text-decoration:none}
+/* sections */
+section.lesson{margin-top:54px}
+.lesson-head{border:1px solid var(--line);border-radius:22px;padding:24px;background:linear-gradient(135deg,rgba(34,211,238,.10),transparent 45%),var(--panel)}
+.lesson-head .tag{font-family:"JetBrains Mono";font-weight:700;color:var(--ac,var(--cyan));font-size:14px}
+.lesson-head h2{font-size:clamp(27px,5.4vw,42px);font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.55),0 4px 0 color-mix(in srgb,var(--ac,var(--cyan)) 45%,black),0 8px 22px rgba(0,0,0,.5)}
+.lesson-head p{color:var(--muted);max-width:820px}
+.golden{margin:18px 0;background:rgba(251,191,36,.10);border:1.5px dashed rgba(251,191,36,.6);border-radius:16px;padding:16px 18px;font-family:"Cairo";font-weight:800;font-size:clamp(17px,3.4vw,22px);text-align:center}
+.golden .g1{color:var(--cyan)}.golden .g2{color:var(--violet)}.golden .g3{color:var(--lime)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0}
+.card h3{font-size:22px;margin-bottom:6px}
+.card h3 .dot{color:var(--ac,var(--cyan))}
+.muted{color:var(--muted)} .small{font-size:14.5px;color:var(--dim)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+.layer{border-radius:16px;padding:18px;border:1px solid var(--line);background:var(--panel2)}
+.layer .ic{font-size:30px;line-height:1}
+.layer h4{font-size:20px;margin:8px 0 2px}
+.layer .en{font-family:"JetBrains Mono";font-size:13px;color:var(--ac)}
+.layer .does{font-family:"Cairo";font-weight:800;color:var(--ac);font-size:18px}
+.layer p,.layer li{color:var(--muted);font-size:15.5px}
+ul.tight{margin:6px 0;padding-inline-start:22px}
+ul.tight li{margin:3px 0}
+.note{border-radius:14px;padding:14px 16px;margin:14px 0;border:1px solid}
+.note.warn{background:rgba(251,113,133,.09);border-color:rgba(251,113,133,.5)}
+.note.tip{background:rgba(163,230,53,.08);border-color:rgba(163,230,53,.45)}
+.note.info{background:rgba(34,211,238,.08);border-color:rgba(34,211,238,.45)}
+.note b:first-child{font-family:"Cairo"}
+.kw{display:inline-block;background:#13243f;border:1px solid var(--line);border-radius:8px;padding:1px 9px;font-weight:700;font-size:15px;margin:2px 1px}
+.arrowline{text-align:center;color:var(--dim);font-size:20px;line-height:1.2}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:right;vertical-align:top}
+th{background:#13243f;font-family:"Cairo"}
+@media(max-width:640px){table,thead,tbody,tr,th,td{display:block}thead{display:none}tr{border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:6px}td{border:0;padding:5px 10px}}
+code,.codebox{font-family:"JetBrains Mono",monospace;direction:ltr;text-align:left}
+.codebox{background:#05080f;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:15px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.tok-k{color:var(--cyan)} .tok-s{color:var(--lime)} .tok-n{color:var(--amber)} .tok-t{color:var(--pink)} .tok-a{color:var(--violet)}
+/* labs */
+.lab{border:1.5px solid color-mix(in srgb,var(--ac,var(--cyan)) 55%,transparent);border-radius:22px;padding:22px;margin:22px 0;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent),var(--panel)}
+.lab h3{font-size:25px}
+.lab .simtag{display:inline-block;font-size:13px;font-weight:700;color:var(--amber);border:1px solid rgba(251,191,36,.55);border-radius:99px;padding:2px 12px;margin-bottom:8px}
+.btn{background:var(--ac,var(--cyan));color:#04121a;border:0;border-radius:12px;padding:10px 20px;font-weight:800;font-size:16px;font-family:"Cairo"}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chipbtn{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:9px 15px;font-weight:700;font-size:15.5px}
+.chipbtn:hover{border-color:var(--cyan)}
+.chipbtn.sel{border-color:var(--cyan);background:rgba(34,211,238,.14);color:var(--cyan)}
+.chipbtn.right{border-color:var(--good);background:rgba(52,211,153,.15);color:var(--good)}
+.chipbtn.wrong{border-color:var(--bad);background:rgba(251,113,133,.14);color:var(--bad)}
+.rowflex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.feedback{margin-top:12px;border-radius:12px;padding:12px 15px;display:none;font-size:16px}
+.feedback.show{display:block}
+.feedback.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.55)}
+.feedback.no{background:rgba(251,113,133,.11);border:1px solid rgba(251,113,133,.55)}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+@media(max-width:700px){.flow{grid-template-columns:1fr}}
+.flowbox{border:2px solid var(--line);border-radius:16px;padding:16px;text-align:center;background:var(--panel2);transition:border-color .3s,box-shadow .3s,transform .3s}
+.flowbox .ic{font-size:34px}
+.flowbox h4{font-size:18px}
+.flowbox p{color:var(--muted);font-size:14.5px;margin:2px 0}
+.flowbox.active{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 30%,transparent);transform:translateY(-3px)}
+.stepmsg{min-height:56px;background:#05080f;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:16.5px}
+.stepmsg b{color:var(--amber)}
+/* classify */
+.taskpool{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.buckets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:700px){.buckets{grid-template-columns:1fr}}
+.bucket{border:2px dashed var(--line);border-radius:16px;padding:14px;min-height:110px;background:rgba(255,255,255,.02);text-align:right;width:100%;color:var(--ink)}
+.bucket h4{font-size:17px;color:var(--ac)}
+.bucket .placed{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.placed span{background:#13243f;border:1px solid var(--good);color:var(--good);border-radius:9px;padding:3px 10px;font-size:14px;font-weight:700}
+/* request sim */
+.reqcard{background:#05080f;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;display:none}
+.reqcard.show{display:block}
+.reqcard .line{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:5px 0}
+.pill{font-family:"JetBrains Mono";font-weight:700;border-radius:8px;padding:2px 12px;font-size:14.5px}
+.pill.get{background:rgba(163,230,53,.16);color:var(--lime);border:1px solid var(--lime)}
+.pill.post{background:rgba(251,146,60,.16);color:var(--orange);border:1px solid var(--orange)}
+.pill.https{background:rgba(52,211,153,.14);color:var(--good);border:1px solid var(--good)}
+.pill.http{background:rgba(251,113,133,.14);color:var(--bad);border:1px solid var(--bad)}
+.statusbig{font-family:"JetBrains Mono";font-size:44px;font-weight:700;line-height:1.1}
+input[type=text],textarea{background:#05080f;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);padding:11px 14px;font-family:inherit;font-size:16px;width:100%}
+input[type=text]:focus,textarea:focus{outline:2px solid var(--cyan);border-color:transparent}
+textarea{min-height:110px;resize:vertical;line-height:1.8}
+input[type=range]{width:100%;accent-color:var(--cyan);min-height:40px}
+/* page builder */
+.browser{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;color:#111;margin:14px auto;transition:max-width .35s;max-width:100%}
+.browser .bar{background:#1a2740;color:#cfe2ff;padding:8px 14px;font-family:"JetBrains Mono";font-size:13px;direction:ltr;text-align:left;display:flex;gap:8px;align-items:center}
+.browser .bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.demo{padding:18px;transition:all .3s}
+.demo h5{margin:0 0 6px;font-size:22px;font-family:inherit}
+.demo p{margin:4px 0}
+.demo .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.demo .dc{border:1px solid #999;padding:12px}
+.demo button{margin-top:12px;padding:8px 18px;font-size:15px}
+.demo.styled{font-family:"Cairo",sans-serif;background:linear-gradient(180deg,#e0f2fe,#fff)}
+.demo.styled h5{color:#0369a1;font-size:28px}
+.demo.styled .dc{border:0;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(2,132,199,.18);text-align:center;font-weight:700}
+.demo.styled button{background:#0284c7;color:#fff;border:0;border-radius:99px;font-weight:800}
+.demo.narrow .cards{grid-template-columns:1fr}
+.semdemo{display:grid;gap:8px;margin-top:14px}
+.semdemo div{border:2px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--panel2);transition:all .3s}
+.semdemo div b{font-family:"JetBrains Mono";color:var(--cyan)}
+.semdemo .why{display:none;color:var(--muted);font-size:15px}
+.semdemo.showwhy div{border-color:var(--ac)}
+.semdemo.showwhy .why{display:block}
+/* quiz */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0}
+.q .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.badge{font-size:13px;font-weight:800;border-radius:99px;padding:2px 12px;border:1px solid}
+.b-l1{color:var(--lime);border-color:var(--lime)} .b-l2{color:var(--amber);border-color:var(--amber)} .b-l3{color:var(--pink);border-color:var(--pink)}
+.b-type{color:var(--cyan);border-color:var(--cyan)} .b-essay{color:var(--violet);border-color:var(--violet)}
+.b-src{color:var(--dim);border-color:var(--line)}
+.q h4{font-size:19px;line-height:1.7}
+.opts{display:grid;gap:9px;margin-top:12px}
+.opt{text-align:right;background:var(--panel2);border:1.5px solid var(--line);color:var(--ink);border-radius:12px;padding:11px 15px;font-size:16.5px;width:100%}
+.opt:hover{border-color:var(--cyan)}
+.opt.right{border-color:var(--good);background:rgba(52,211,153,.14)}
+.opt.wrong{border-color:var(--bad);background:rgba(251,113,133,.13)}
+.opt:disabled{cursor:default;opacity:.92}
+.explain{display:none;margin-top:12px;background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.4);border-radius:12px;padding:13px 16px}
+.explain.show{display:block}
+.model{display:none;margin-top:12px;background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.5);border-radius:12px;padding:14px 16px}
+.model.show{display:block}
+.model h5{margin:0 0 6px;font-family:"Cairo";font-size:17px;color:var(--violet)}
+.rubric{margin:10px 0;padding-inline-start:22px;color:var(--muted)}
+.gradebox{display:none;margin-top:12px;border-radius:12px;padding:14px 16px;border:1px solid}
+.gradebox.show{display:block}
+.gradebox.full{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.6)}
+.gradebox.part{background:rgba(251,191,36,.10);border-color:rgba(251,191,36,.55)}
+.gradebox.miss{background:rgba(251,113,133,.11);border-color:rgba(251,113,133,.55)}
+.gradebox .gscore{font-family:"Cairo";font-weight:900;font-size:21px}
+.gradebox ul{margin:8px 0 0;padding-inline-start:22px}
+.gradebox li.hit{color:var(--good)}
+.gradebox li.part{color:var(--amber)}
+.gradebox li.miss{color:var(--bad)}
+.scorebox{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+@media(max-width:700px){.scorebox{grid-template-columns:1fr 1fr}}
+.score{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.score .n{font-family:"JetBrains Mono";font-size:32px;font-weight:700;color:var(--cyan)}
+.score p{color:var(--muted);font-size:14.5px;margin:0}
+footer{margin-top:60px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:15px}
+footer li{margin:6px 0;word-break:break-word}
+.hidden{display:none!important}
+</style>
+<style>/* ===== إضافات مساحة الوحدة الأولى ===== */
+:root{--u1:#38bdf8;--u2:#a78bfa;--u3:#a3e635;--u4:#fbbf24}
+body{overflow-x:hidden}
+img,svg,table{max-width:100%}
+.wrap{overflow-x:clip}
+h1,h2,h3,h4{overflow-wrap:break-word}
+p,li,td,th{overflow-wrap:break-word}
+
+/* شريط علوي رفيع + قائمة */
+.topbar .t{font-size:13.5px}
+#navtoggle{display:inline-flex;align-items:center;gap:6px}
+nav.chips{row-gap:8px}
+nav.chips a small{color:var(--dim);font-weight:600;font-size:11.5px;display:block;line-height:1.2}
+
+/* بطاقة التقدم */
+.progbox{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:18px 0}
+.progbox .prow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.progbox .ptitle{font-family:"Cairo";font-weight:800;font-size:16px}
+.progbox .track{flex:1 1 180px;height:12px;background:#05080f;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.progbox .fill{height:100%;width:0;background:linear-gradient(90deg,var(--u1),var(--u3));transition:width .4s}
+.progbox .pnum{font-family:"JetBrains Mono";font-weight:700;color:var(--lime);font-size:14px;min-width:52px;text-align:center}
+.progbox .pdetail{color:var(--muted);font-size:14.5px;margin:8px 0 0}
+.progbox .pdetail b{color:var(--ink)}
+.saverow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.savetag{font-size:13.5px;color:var(--dim)}
+.savetag.on{color:var(--good)}
+.btn.small{padding:7px 14px;font-size:14px;min-height:36px}
+
+/* علامات المصدر */
+.srcline{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:800;color:var(--good);
+  background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.45);border-radius:99px;padding:2px 12px;margin:6px 0}
+.xblock{position:relative;background:rgba(167,139,250,.07);border:1.5px dashed rgba(167,139,250,.55);
+  border-radius:16px;padding:14px 16px;margin:14px 0}
+.xblock .xtag{display:inline-block;font-size:12.5px;font-weight:800;color:var(--u2);border:1px solid rgba(167,139,250,.55);
+  border-radius:99px;padding:1px 10px;margin-bottom:6px}
+.xblock p:last-child{margin-bottom:0}
+.bookq{border-inline-start:3px solid var(--good);padding-inline-start:12px;color:#dff3ea;margin:10px 0}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+@media(max-width:760px){.legend{grid-template-columns:1fr}}
+.legend .lg{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02);font-size:15px}
+.legend .lg b{font-family:"Cairo"}
+
+/* خطوات مرقّمة بسيطة */
+.simple{counter-reset:sm;list-style:none;padding:0;margin:12px 0}
+.simple>li{counter-increment:sm;position:relative;padding-inline-start:42px;margin:12px 0;min-height:30px}
+.simple>li::before{content:counter(sm);position:absolute;inset-inline-start:0;top:2px;width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(56,189,248,.16);border:1px solid var(--u1);color:var(--u1);
+  font-family:"JetBrains Mono";font-weight:700;font-size:14px}
+.simple>li b{color:var(--ink)}
+
+/* جدول الجدول الزمني */
+.eras{display:grid;gap:10px;margin:14px 0}
+.era{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;border:1px solid var(--line);
+  border-radius:14px;padding:12px 14px;background:var(--panel2)}
+.era .when{font-family:"Cairo";font-weight:800;color:var(--ac,var(--u1));font-size:15px;white-space:nowrap}
+.era .what b{display:block;font-family:"Cairo";font-size:16.5px}
+.era .what small{color:var(--muted);font-size:14.5px;display:block;margin-top:2px}
+@media(max-width:560px){.era{grid-template-columns:1fr;gap:4px}}
+
+/* معمل: خط الزمن */
+.tl{display:grid;gap:8px;margin:12px 0}
+.tl .slot{display:flex;align-items:center;gap:10px;border:1.5px dashed var(--line);border-radius:12px;padding:9px 12px;
+  background:rgba(255,255,255,.02);min-height:46px;font-size:15px;color:var(--dim)}
+.tl .slot .n{font-family:"JetBrains Mono";font-weight:700;color:var(--u1);flex:none}
+.tl .slot.filled{border-style:solid;border-color:var(--u1);color:var(--ink);background:rgba(56,189,248,.08)}
+.tl .slot.ok{border-color:var(--good);background:rgba(52,211,153,.10)}
+.tl .slot.no{border-color:var(--bad);background:rgba(251,113,133,.10)}
+.pickrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pickrow button{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;
+  padding:9px 13px;font-size:15px;font-weight:700;text-align:right;min-height:42px}
+.pickrow button:hover{border-color:var(--u1)}
+.pickrow button.used{opacity:.35;pointer-events:none}
+.pickrow button.sel{border-color:var(--u1);background:rgba(56,189,248,.14)}
+
+/* معمل: تصنيف */
+.sortrow{display:grid;gap:8px;margin:12px 0}
+.sortitem{border:1px solid var(--line);border-radius:14px;padding:11px 13px;background:var(--panel2)}
+.sortitem .q2{font-weight:700;font-size:15.5px;margin-bottom:8px}
+.sortitem .btns{display:flex;gap:7px;flex-wrap:wrap}
+.sortitem .btns button{background:transparent;border:1px solid var(--line);border-radius:10px;color:var(--muted);
+  padding:6px 12px;font-size:14px;font-weight:700;min-height:38px}
+.sortitem .btns button:hover{border-color:var(--u1);color:var(--ink)}
+.sortitem.done .btns button{opacity:.45;pointer-events:none}
+.sortitem .btns button.ok{border-color:var(--good);color:var(--good);opacity:1}
+.sortitem .btns button.no{border-color:var(--bad);color:var(--bad);opacity:1}
+.sortitem .fb{display:none;margin-top:8px;font-size:14.5px;color:var(--muted)}
+.sortitem .fb.show{display:block}
+
+/* محاكي */
+.sim{background:#05080f;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.sim .kv{display:flex;justify-content:space-between;gap:10px;font-family:"JetBrains Mono";font-size:14.5px;
+  padding:5px 0;border-bottom:1px dashed rgba(30,47,77,.8)}
+.sim .kv:last-child{border-bottom:0}
+.sim .kv b{color:var(--u1)}
+.bars{display:grid;gap:8px;margin:10px 0}
+.bars .bl{display:grid;grid-template-columns:96px 1fr 52px;gap:8px;align-items:center;font-size:14px}
+.bars .bar2{height:14px;background:#0b1526;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bars .bar2 i{display:block;height:100%;width:0;background:var(--u1);transition:width .4s}
+.bars .bar2 i.b2{background:var(--amber)}
+.simnote{font-size:13.5px;color:var(--amber);margin-top:6px}
+
+/* بنك الأسئلة */
+.qbank{margin-top:34px}
+.qbank .qtop{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media(max-width:700px){.qbank .qtop{grid-template-columns:1fr 1fr}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.stat .n{font-family:"JetBrains Mono";font-weight:700;font-size:22px;color:var(--u1)}
+.stat .l{font-size:13.5px;color:var(--muted)}
+.fgroup{margin:12px 0}
+.fgroup .flabel{font-size:13px;font-weight:800;color:var(--dim);margin-bottom:6px}
+.searchrow{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.searchrow input{flex:1 1 220px}
+.qlist{margin-top:8px}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0;scroll-margin-top:90px}
+.qcard .qhead{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.qcard .qnum{font-family:"JetBrains Mono";font-weight:700;color:var(--dim);font-size:13.5px}
+.qcard .qtext{font-family:"Cairo";font-weight:800;font-size:17.5px;line-height:1.75;margin:2px 0 4px}
+.qcard .opts .opt{display:flex;gap:9px;align-items:flex-start}
+.qcard .opts .opt .ltr{font-family:"JetBrains Mono";color:var(--dim);flex:none;font-weight:700}
+.qcard textarea{min-height:120px;margin-top:10px}
+.qcard .tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.qcard .hintline{font-size:13.5px;color:var(--dim)}
+.qcard .why-opt{margin-top:8px;font-size:14.5px;color:var(--muted)}
+.qcard .why-opt .x{color:var(--bad);font-weight:700}
+.qcard .why-opt .v{color:var(--good);font-weight:700}
+.qcard.done{border-color:rgba(52,211,153,.4)}
+.qcard.wrongdone{border-color:rgba(251,113,133,.4)}
+.trapbox{display:none;margin-top:10px;background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.55);
+  border-radius:12px;padding:11px 14px;font-size:14.5px}
+.trapbox.show{display:block}
+.trapbox b{color:var(--amber)}
+.empty{color:var(--muted);text-align:center;padding:26px;border:1px dashed var(--line);border-radius:14px;margin:14px 0}
+.b-l4{color:var(--violet);border-color:var(--violet)}
+.b-lesson{color:var(--u1);border-color:rgba(56,189,248,.6)}
+.b-book{color:var(--good);border-color:rgba(52,211,153,.6)}
+.b-prop{color:var(--dim);border-color:var(--line)}
+mark{background:rgba(251,191,36,.3);color:inherit;border-radius:4px;padding:0 3px}
+.stickyjump{position:fixed;inset-inline-end:14px;bottom:16px;z-index:40;display:none}
+.stickyjump.show{display:block}
+.stickyjump button{background:var(--u1);color:#04121a;border:0;border-radius:99px;padding:11px 16px;
+  font-family:"Cairo";font-weight:800;font-size:14.5px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+footer.spacefoot{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:15px}
+.srclist{list-style:none;padding:0;margin:10px 0}
+.srclist li{border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin:8px 0;background:rgba(255,255,255,.02);font-size:15px}
+.srclist a{word-break:break-word}
+.srclist .mono{font-size:12.5px;color:var(--dim)}
+@media(max-width:700px){.qcard{padding:15px}.qcard .qtext{font-size:16.5px}}
+
+/* --- ضبط الهيرو على الهاتف --- */
+.hero h1{font-size:clamp(30px,7.4vw,64px);line-height:1.3}
+.hero .kicker{font-size:13.5px;line-height:1.5}
+@media(max-width:430px){
+  .hero{padding:28px 0 6px}
+  .hero h1{font-size:30px;letter-spacing:0}
+  .hero .sub{font-size:16.5px}
+  .lesson-head h2{font-size:24px}
+  .mapcard h3{font-size:18.5px}
+  .mapcard .mq{font-size:17px}
+}
+
+/* --- التنقل دائمًا خلف زر القائمة (شريط سطر واحد فقط) --- */
+#navtoggle{display:inline-flex;align-items:center;gap:6px}
+nav.chips{display:none;position:absolute;top:100%;inset-inline:0;z-index:60;
+  background:rgba(6,10,19,.98);border-bottom:1px solid var(--line);
+  padding:12px 14px 16px;box-shadow:0 20px 34px rgba(0,0,0,.55);
+  max-height:74vh;overflow:auto;flex-direction:column;gap:8px}
+nav.chips.open{display:flex}
+nav.chips a{width:100%;min-height:46px;padding:9px 14px;font-size:15.5px;border-radius:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav.chips a small{font-size:12.5px;color:var(--dim)}
+@media(min-width:761px){
+  nav.chips{inset-inline:auto;inset-inline-end:14px;width:340px;border:1px solid var(--line);
+    border-radius:16px;top:calc(100% + 6px)}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar" id="topbar">
+  <div class="topbar-in">
+    <span class="t">الوحدة الأولى: تكنولوجيا المعلومات والمجتمع</span>
+    <div class="pbar" aria-label="شريط تقدم الوحدة"><div class="pfill" id="pfill"></div></div>
+    <span class="ppct" id="ppct">٠٪</span>
+    <button id="navtoggle" aria-expanded="false" aria-controls="chipsnav">☰ القائمة</button>
+  </div>
+  <nav class="chips" id="chipsnav">
+    <a href="#lesson1">١-١ تطور تكنولوجيا المعلومات<small>ص ٤ – ١١</small></a>
+    <a href="#lesson2">١-٢ كيف يعمل الذكاء الاصطناعي<small>ص ١٢ – ١٧</small></a>
+    <a href="#lesson3">١-٣ الذكاء الاصطناعي في الحياة والصناعة<small>ص ١٨ – ٢٣</small></a>
+    <a href="#lesson4">١-٤ القضايا الأخلاقية<small>ص ٢٤ – ٣٠</small></a>
+    <a href="#qbank">بنك الأسئلة</a>
+    <a href="#summary">خلاصة الوحدة</a>
+    <a href="#sources">المصادر والتنبيهات</a>
+  </nav>
+</div>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="kicker">البرمجة والذكاء الاصطناعي • تانية بكالوريا • الجزء الأول</span>
+  <h1>الوحدة الأولى<br>تكنولوجيا المعلومات والمجتمع</h1>
+  <p class="sub">الوحدة كلها <b>٤ دروس</b> بس، وكل درس بيجاوب على سؤال واحد بسيط. هنشرح من الصفر خالص، كأنك ما سمعتش عن الموضوع قبل كده، وبعد كل درس معمل صغير تجربه بإيدك، وبعده أسئلة بتصحح نفسها.</p>
+
+  <div class="grid2" style="text-align:right;margin-top:26px">
+    <div class="mapcard" style="--ac:var(--u1)">
+      <div class="num">LESSON 1-1 • ص ٤ – ١١</div>
+      <h3>تطور تكنولوجيا المعلومات والتحول الاجتماعي</h3>
+      <div class="mq">الأدوات اتغيرت إزاي؟</div>
+      <p>من حاسب بحجم غرفة… لموبايل في جيبك. وهنشوف كل مرحلة غيّرت إيه في حياتنا.</p>
+      <a href="#lesson1">ابدأ الدرس ←</a>
+    </div>
+    <div class="mapcard" style="--ac:var(--u2)">
+      <div class="num">LESSON 1-2 • ص ١٢ – ١٧</div>
+      <h3>كيف يعمل الذكاء الاصطناعي</h3>
+      <div class="mq">مين جوه مين؟</div>
+      <p>الذكاء الاصطناعي ≠ التعلم الآلي ≠ التعلم العميق ≠ التوليدي. الفرق بينهم بسيط لو فهمت الدواير.</p>
+      <a href="#lesson2">ابدأ الدرس ←</a>
+    </div>
+    <div class="mapcard" style="--ac:var(--u3)">
+      <div class="num">LESSON 1-3 • ص ١٨ – ٢٣</div>
+      <h3>الذكاء الاصطناعي في الحياة اليومية والصناعة</h3>
+      <div class="mq">بيشتغل فين؟ وبيعمل إيه؟</div>
+      <p>في الموبايل وفي المصنع وفي المستشفى. وشاطر في حاجات، ومحتاج حذر في حاجات تانية.</p>
+      <a href="#lesson3">ابدأ الدرس ←</a>
+    </div>
+    <div class="mapcard" style="--ac:var(--u4)">
+      <div class="num">LESSON 1-4 • ص ٢٤ – ٣٠</div>
+      <h3>القضايا الأخلاقية المتعلقة بالذكاء الاصطناعي</h3>
+      <div class="mq">مين المسؤول لما يغلط؟</div>
+      <p>التحيز، والخصوصية، والشفافية، والمساءلة. أربع قواعد تحمي الناس من النظام.</p>
+      <a href="#lesson4">ابدأ الدرس ←</a>
+    </div>
+  </div>
+
+  <div class="progbox" style="text-align:right">
+    <div class="prow">
+      <span class="ptitle">تقدمك في الوحدة</span>
+      <div class="track"><div class="fill" id="progFill"></div></div>
+      <span class="pnum" id="progNum">٠٪</span>
+    </div>
+    <p class="pdetail" id="progDetail">لسه ما بدأتش. أول ما تقرا درس وتعلّم عليه «خلصت»، وتجرّب المعمل، وتجاوب الأسئلة، الشريط هيتحرك لوحده.</p>
+    <div class="saverow">
+      <span class="savetag" id="saveTag">الحفظ على الجهاز: بيجهّز…</span>
+      <button class="btn ghost small" id="resetAll" type="button">مسح كل التقدم والإجابات</button>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="lg"><b>📕 من الكتاب</b><br>معلومة موجودة في كتاب الوزارة نفسه، ومكتوب جنبها رقم الصفحة. دي اللي الامتحان بيتحاسب عليها.</div>
+    <div class="lg"><b>🧠 شرح إضافي</b><br>كلام من برّه الكتاب، أنا اللي كاتبه لتسهيل الفهم: تشبيهات وأمثلة. مفيد للفهم، مش نص الكتاب.</div>
+    <div class="lg"><b>⚠️ مختلف عليه أو غير مؤكد</b><br>المصادر بتختلف فيه، أو مش متأكد منه ١٠٠٪. بنقوله بصراحة بدل ما نختار صيغة ونسكت.</div>
+    <div class="lg"><b>🧪 محاكاة مبسطة</b><br>كل معمل في المساحة ده محاكاة بأرقام وهمية، مش نظام حقيقي. الهدف إنك تفهم الفكرة بإيدك.</div>
+  </div>
+</header>
+
+<section class="lesson" id="lesson1">
+  <div class="lesson-head" style="--ac:var(--u1)">
+    <div class="tag">LESSON 1-1 • صفحة ٤ – ١١ في الكتاب</div>
+    <h2>تطور تكنولوجيا المعلومات والتحول الاجتماعي</h2>
+    <p><b>السؤال الرئيسي في الكتاب:</b> كيف تطورت تكنولوجيا المعلومات عبر مراحلها الرئيسية، وكيف غيرت كل مرحلة المجتمع؟</p>
+    <p style="margin-top:10px"><b>المفاهيم الأساسية:</b> قانون مور • شبكات التواصل الاجتماعي (SNS) • التجارة الإلكترونية • العمل عن بعد • التعلم عبر الإنترنت • الدفع غير النقدي • الحوسبة الطرفية • القيادة الذاتية • الواقع المعزز/الافتراضي • الحوسبة الكمومية</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> أولًا: «تكنولوجيا المعلومات» يعني إيه؟</h3>
+    <p>خلّينا نفكّها كلمة كلمة، لأن الاسم نفسه بيخضّ الناس.</p>
+    <p><b>تكنولوجيا</b> = أدوات. أي حاجة صنعها الإنسان علشان تساعده يعمل شغل.</p>
+    <p><b>معلومات</b> = أي حاجة إنت بتعرفها. كلام، صورة، رقم، صوت، فيديو.</p>
+    <p>يبقى <b>تكنولوجيا المعلومات</b> (<span class="mono">Information Technology – IT</span>) = كل الأدوات اللي بنجمع بيها المعلومة، ونحفظها، ونبعتها لغيرنا.</p>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي</div>
+      <p>مثال من يومك: إنت فتحت الكاميرا وصوّرت السبورة.</p>
+      <p>الكاميرا <b>جمعت</b> المعلومة. الموبايل <b>حفظها</b> في الذاكرة. ولما بعتها لصاحبك على واتساب، <b>بعتها</b>.</p>
+      <p>تلات خطوات: جمع، وحفظ، وإرسال. كلها تكنولوجيا معلومات. مش محتاج كمبيوتر كبير علشان تكون بتستخدم IT، إنت بتستخدمها كل يوم وإنت مش واخد بالك.</p>
+    </div>
+    <div class="srcline">📕 من الكتاب — ص ٤ (خريطة الدرس)</div>
+    <p class="bookq">«في كل مرحلة أضافت تكنولوجيا المعلومات جهازًا جديدًا، وغيرت معه طريقة تواصل المجتمع وعمله وتجارته».</p>
+    <p>الجملة دي هي قلب الدرس كله. احفظها كويس: <b>جهاز جديد ← طريقة حياة جديدة</b>.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> التشبيه اللي هيمشي معانا للآخر: السلم</h3>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي — تشبيه الدرس</div>
+      <p>هنتخيل تكنولوجيا المعلومات <b>سلم فيه ٥ درجات</b>.</p>
+      <p>كل درجة عليها <b>جهاز جديد</b>. ولما تطلع درجة، بتشوف من فوق حاجة جديدة ما كنتش شايفها.</p>
+      <p>الدرجة الأولى: الحاسب كان في غرفة كبيرة، ومحدش يقدر يوصله. الدرجة التانية: الحاسب نزل على مكتبك. الدرجة التالتة: الإنترنت وصّلك بالناس كلها. الدرجة الرابعة: الموبايل خلّى العالم كله في جيبك. الدرجة الخامسة: الحوسبة السحابية خدت الأجهزة نفسها وخلّتها «خدمة» بتستخدمها من غير ما تمتلكها.</p>
+      <p>كل ما تطلع درجة، السلم بيبقى أعلى، والناس اللي على السلم بيبقوا أكتر. ده بالظبط اللي حصل في الحقيقة.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> تانيًا: المراحل الخمس بالترتيب</h3>
+    <div class="srcline">📕 من الكتاب — ص ٥ (جدول المراحل الرئيسية)</div>
+    <p>الكتاب بيحط المراحل في جدول. خدها بالترتيب ده، لأن سؤال الترتيب الزمني بييجي كتير.</p>
+
+    <div class="eras">
+      <div class="era" style="--ac:var(--u1)">
+        <div class="when">الأربعينيات –<br>الستينيات</div>
+        <div class="what"><b>ظهور الحواسيب الإلكترونية (ومنها ENIAC)</b>
+          <small>كانت بتستخدم الصمامات المفرغة، وحجمها قد غرفة. واستُخدمت أساسًا في أغراض عسكرية وحسابات علمية.</small></div>
+      </div>
+      <div class="era" style="--ac:var(--u2)">
+        <div class="when">السبعينيات –<br>الثمانينيات</div>
+        <div class="what"><b>انتشار الحواسب الشخصية (PCs)</b>
+          <small>بدأ الأفراد نفسهم يستخدموا الحاسب، مش المؤسسات بس.</small></div>
+      </div>
+      <div class="era" style="--ac:var(--u3)">
+        <div class="when">التسعينيات</div>
+        <div class="what"><b>إتاحة الإنترنت للاستخدام التجاري، وظهور الويب والبريد الإلكتروني</b>
+          <small>الوصول للمعلومات بقى عالمي. أي حد عنده خط تليفون يقدر يوصل لأي معلومة في الدنيا.</small></div>
+      </div>
+      <div class="era" style="--ac:var(--u4)">
+        <div class="when">العقد الأول<br>من الألفية</div>
+        <div class="what"><b>ظهور الهواتف الذكية (آيفون وغيره)</b>
+          <small>الإنترنت انتشر بسرعة وبقى في جيب الناس، مش على المكتب بس.</small></div>
+      </div>
+      <div class="era" style="--ac:var(--u1)">
+        <div class="when">من العقد الثاني<br>من الألفية فصاعدًا</div>
+        <div class="what"><b>انتشار الحوسبة السحابية</b>
+          <small>ومعاها تحليل البيانات الضخمة والذكاء الاصطناعي. وتكنولوجيا المعلومات نفسها بقت بتتقدم «كخدمة» عبر الإنترنت.</small></div>
+      </div>
+    </div>
+
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي — أمثلة من الحياة</div>
+      <p><b>الدرجة الأولى:</b> زي ما يكون في المصنع الكبير ماكينة ضخمة، بس مفيش واحدة في البيت. الحاسب كان «حاجة المؤسسات».</p>
+      <p><b>الدرجة التانية:</b> بقى في البيت حاسب. زي ما التليفون الأرضي كان في البيت مش في الشارع.</p>
+      <p><b>الدرجة التالتة:</b> الإنترنت بقى متاح للناس تشتري وتبيع وتبعت رسايل. أول مرة تقدر «توصل» لحد بعيد من غير ما تسافر.</p>
+      <p><b>الدرجة الرابعة:</b> الموبايل الذكي. يعني الإنترنت بقى في جيبك إنت شخصيًا، مش في جهاز في أوضة.</p>
+      <p><b>الدرجة الخامسة:</b> الحوسبة السحابية. فكّر فيها زي الكهربا: إنت مش لازم تعمل مولد في بيتك علشان تنوّر. بتاخد الكهربا من الشبكة وتدفع على قد استخدامك. نفس الكلام في السحابة: بتستخدم كمبيوتر وتخزين من غير ما تشتريه.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> تالتًا: قانون مور</h3>
+    <div class="srcline">📕 من الكتاب — ص ٦</div>
+    <p class="bookq">«قانون مور: الملاحظة القائلة بأن عدد الترانزستورات في الشريحة يتضاعف تقريبًا كل عامين».</p>
+    <p>نفكّها بالراحة. <b>الترانزستور</b> هو أصغر مفتاح كهربائي جوه الشريحة، وهو اللي بيخلي الحاسب يحسب. لما يبقى عندك ترانزستورات أكتر في نفس المساحة، الحاسب يبقى أسرع وأقوى.</p>
+    <p>قانون مور بيقول: العدد ده بيتضاعف كل سنتين تقريبًا. يعني ٢، وبعدها ٤، وبعدها ٨، وبعدها ١٦…</p>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي — التشبيه</div>
+      <p>تخيل رف كتب ثابت العرض. كل سنتين بتقدر تحشر فيه <b>ضعف</b> عدد الكتب اللي كان فيه قبل كده. نفس الرف، ضعف المحتوى.</p>
+      <p>ده اللي حصل في الشرائح: نفس الحجم تقريبًا، ضعف الترانزستورات كل سنتين.</p>
+    </div>
+    <div class="note warn">
+      <p><b>⚠️ حاجتين لازم تاخد بالك منهم:</b></p>
+      <p>١) قانون مور <b>مش قانون فيزيائي ثابت</b>. هو ملاحظة واتجاه تاريخي. يعني وصف لما حصل، مش قانون زي الجاذبية.</p>
+      <p>٢) التصغير مش بيكمل للأبد. في تحديات هندسية وفيزيائية، منها <b>تيارات التسرب</b> و<b>تأثيرات كمومية زي النفق الكمومي</b>.</p>
+    </div>
+    <div class="srcline">📕 من الكتاب — ص ٦</div>
+    <p>فبدل ما نعتمد على التصغير بس، بنحسّن الأداء بطرق تانية: <b>تعدد الأنوية</b>، و<b>المعالجة المتوازية</b>، و<b>تصميمات متخصصة</b>.</p>
+    <p>وفي حاجة كمان مهمة: <b>الحوسبة الكمومية نهج مختلف</b>، وقد تفيد في فئات محددة من المسائل، لكنها <b>ليست بديلًا عامًا</b> لكل الحواسيب التقليدية.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> رابعًا: ٥ تغيرات اجتماعية</h3>
+    <div class="srcline">📕 من الكتاب — ص ٦</div>
+    <p>التقنية لوحدها مش المهم. المهم إيه اللي اتغير في حياة الناس. الكتاب بيسمّي خمسة تغيرات:</p>
+    <div class="grid2" style="margin-top:12px">
+      <div class="note info"><b>١) شبكات التواصل الاجتماعي (SNS)</b><p>منصات تتيح للمستخدمين التواصل ونشر المحتوى ومشاركته بسرعة.</p></div>
+      <div class="note info"><b>٢) التجارة الإلكترونية (E-commerce)</b><p>بيع السلع والخدمات وشراؤها عبر الإنترنت. مثال الكتاب: أمازون وإيباي.</p></div>
+      <div class="note info"><b>٣) العمل عن بعد (Remote Work)</b><p>إن الشخص يعمل مهامه من المنزل أو من أي مكان بعيد، باستخدام الإنترنت.</p></div>
+      <div class="note info"><b>٤) التعلم عبر الإنترنت (Online Learning)</b><p>تقديم الدروس والمواد التعليمية عبر الإنترنت.</p></div>
+      <div class="note info"><b>٥) الدفع غير النقدي (Cashless Payment)</b><p>دفع قيمة السلع والخدمات بوسائل غير النقد: بطاقات مصرفية، أو تطبيقات على الهاتف، أو رموز QR.</p></div>
+      <div class="note tip"><b>خد بالك</b><p>التغيرات دي مش «أجهزة». دي <b>طرق حياة</b>. سؤال الامتحان بيلعب على الخلط بين الاتنين.</p></div>
+    </div>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي — من حياتنا</div>
+      <p>بتشتري من أمازون؟ دي تجارة إلكترونية. بتحوّل فلوس بمحفظة على الموبايل؟ ده دفع غير نقدي. بتاخد درس أونلاين؟ ده تعلم عبر الإنترنت. أبوك بيشتغل من البيت على اللابتوب؟ ده عمل عن بعد.</p>
+      <p>نفس الشخص، في يوم واحد، بيستخدم الأربعة. علشان كده الدرس بيقول إن التقنية «غيّرت طريقة عمل المجتمع»، مش بس زوّدت أجهزة.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> خامسًا: ٣ تقنيات ناشئة</h3>
+    <div class="srcline">📕 من الكتاب — ص ٧</div>
+
+    <p><b>١) القيادة الذاتية</b> — تقنية تستخدم الذكاء الاصطناعي للمساعدة على قيادة المركبة. العربية فيها كاميرات ومستشعرات بتحس باللي حواليها، والنظام بيعالج البيانات وياخد قرار القيادة.</p>
+    <p>وهنا تظهر فكرة مهمة جدًا: <b>الحوسبة الطرفية</b> (<span class="mono">Edge Computing</span>). معناها إن البيانات بتتعالج <b>على الجهاز نفسه فورًا</b>، بدل ما تتبعت للسحابة وتستنى الرد.</p>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي — ليه؟</div>
+      <p>لو العربية شافت طفل في الشارع، ينفع تستنى الرد من السحابة؟ ثانية تأخير = حادثة. علشان كده القرار بيتاخد جوه العربية على طول. زي ما إنت بتسحب إيدك من على النار فورًا، مش بتستنى حد يقولك اسحب.</p>
+    </div>
+
+    <p style="margin-top:16px"><b>٢) الواقع المعزز والواقع الافتراضي</b> — الاتنين أسماء متشابهة ومعنى مختلف:</p>
+    <div class="grid2" style="margin-top:8px">
+      <div class="note info"><b>الواقع المعزز (AR)</b><p>بيضيف عناصر أو معلومات رقمية <b>فوق مشهد من العالم الحقيقي</b>. إنت شايف غرفتك، وفوقها في حاجة مرسومة.</p></div>
+      <div class="note info"><b>الواقع الافتراضي (VR)</b><p>بيحطّك <b>جوّه بيئة افتراضية كاملة</b> صنعها الحاسب. مش شايف العالم الحقيقي خالص.</p></div>
+    </div>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي — الفرق في مثال واحد</div>
+      <p>فلاتر الكاميرا اللي بتحط ودان أرنب على وشك وإنت في أوضتك = <b>واقع معزز</b>. العالم الحقيقي موجود، وفوقه حاجة رقمية.</p>
+      <p>إنك تلبس نظارة وتلاقي نفسك ماشي في مدينة تانية مش موجودة = <b>واقع افتراضي</b>. العالم الحقيقي مش موجود خالص.</p>
+    </div>
+
+    <p style="margin-top:16px"><b>٣) الحوسبة الكمومية</b> — نهج حوسبي بيستخدم خصائص ميكانيكا الكم لمعالجة المعلومات. البت التقليدي بيحمل حالة واحدة، أما <b>الكيوبت</b> (<span class="mono">qubit</span>) فبيستخدم مبدأ <b>التراكب الكمومي</b>.</p>
+    <p>وقد توفر تفوقًا في <b>فئات محددة</b> من المسائل، لكنها <b>لا تسرّع جميع أنواع الحسابات</b>.</p>
+  </div>
+
+  <div class="card" style="border-color:rgba(251,113,133,.45)">
+    <h3><span class="dot">⚠</span> فخاخ الامتحان والأخطاء الشائعة</h3>
+    <p>دي الأخطاء اللي بتتكرر في الامتحانات، وبعضها جاي من أسئلة الكتاب نفسه.</p>
+    <ol class="simple">
+      <li><b>«قانون مور قانون فيزيائي ثابت»</b> — غلط. هو ملاحظة تجريبية عن اتجاه تاريخي.</li>
+      <li><b>«الحوسبة الكمومية أسرع في كل حاجة»</b> — غلط. تفيد في فئات محددة من المسائل، ومش بديل عام.</li>
+      <li><b>«الواقع الافتراضي بيحسّن سرعة معالجة الحاسب»</b> — غلط، وده فخ حرفي في أسئلة الكتاب. الواقع الافتراضي بيحطك جوّه بيئة افتراضية، ومالوش علاقة بسرعة الحاسب.</li>
+      <li><b>«التجارة الإلكترونية هي الشراء من المتاجر الفعلية بالنقد»</b> — غلط. هي البيع والشراء <b>عبر الإنترنت</b>.</li>
+      <li><b>ترتيب المراحل</b>: الإنترنت التجاري (التسعينيات) <b>قبل</b> الهواتف الذكية (العقد الأول من الألفية). اللي يعكسهما يبقى غلط.</li>
+      <li><b>خلط الحوسبة الطرفية بالسحابة</b> — الطرفية معناها المعالجة على الجهاز نفسه فورًا لتقليل زمن الاستجابة.</li>
+      <li><b>خلط AR بـ VR</b> — المعزز بيضيف على الواقع، الافتراضي بيستبدله.</li>
+      <li><b>«الحوسبة السحابية يعني البيانات بقت في الهوا»</b> — غلط. السحابة أجهزة حقيقية في مكان حقيقي، إنت بتستخدمها عن بعد.</li>
+    </ol>
+  </div>
+
+  <div class="lab" style="--ac:var(--u1)">
+    <span class="simtag">🧪 محاكاة مبسطة — بيانات وهمية</span>
+    <h3>معمل ١: رتّب السلم، وشوف قانون مور بيشتغل</h3>
+    <p>جزئين صغيرين. الأول ترتيب المراحل، والتاني تجربة رقمية لقانون مور.</p>
+
+    <h4 style="margin:16px 0 4px;font-family:Cairo">أ) رتّب المراحل من الأقدم للأحدث</h4>
+    <p class="hintline" style="color:var(--dim);font-size:14px">دوس على الكارت اللي تعتقد إنه الأقدم الأول، وهكذا لحد الخمسة.</p>
+    <div class="tl" id="tlSlots"></div>
+    <div class="pickrow" id="tlPool"></div>
+    <div class="rowflex">
+      <button class="btn ghost small" id="tlReset" type="button">من الأول</button>
+    </div>
+    <div class="feedback" id="tlFb"></div>
+
+    <h4 style="margin:24px 0 4px;font-family:Cairo">ب) محاكي قانون مور</h4>
+    <p>حرّك الشريط وشوف عدد الترانزستورات بيتضاعف إزاي كل سنتين. الأرقام وهمية ومبسطة.</p>
+    <div class="sim">
+      <label for="mooreYears" style="font-weight:700;font-size:15px">عدد السنين اللي عدّت: <span id="mooreYearsVal" class="mono" style="color:var(--u1)">0</span></label>
+      <input type="range" id="mooreYears" min="0" max="40" step="1" value="0">
+      <div class="kv"><span>العدد بالنسبة للبداية</span><b id="mooreMult">×١</b></div>
+      <div class="kv"><span>لو بدأنا بـ ١٠٠٠ ترانزستور</span><b id="mooreCount">١٠٠٠</b></div>
+      <div class="kv"><span>عدد مرات المضاعفة (كل سنتين)</span><b id="mooreDoubles">٠</b></div>
+      <p class="simnote" id="mooreNote">كل سنتين = مضاعفة واحدة. جرّب ١٠ سنين، وبعدها ٢٠.</p>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:rgba(163,230,53,.45)">
+    <h3><span class="dot">✓</span> خلاصة سريعة للمراجعة</h3>
+    <ul class="plain">
+      <li>تكنولوجيا المعلومات = أدوات <b>جمع وحفظ وإرسال</b> المعلومات.</li>
+      <li>المراحل: حواسيب إلكترونية (٤٠–٦٠) ← حواسب شخصية (٧٠–٨٠) ← إنترنت تجاري وويب (٩٠) ← هواتف ذكية (العقد الأول) ← حوسبة سحابية وبيانات ضخمة وذكاء اصطناعي (العقد الثاني فصاعدًا).</li>
+      <li>قانون مور: عدد الترانزستورات في الشريحة يتضاعف تقريبًا <b>كل عامين</b>. ملاحظة، مش قانون فيزيائي.</li>
+      <li>التصغير بيواجه تحديات: تيارات التسرب، النفق الكمومي. والحل: أنوية متعددة، معالجة متوازية، تصميمات متخصصة.</li>
+      <li>٥ تغيرات اجتماعية: SNS، تجارة إلكترونية، عمل عن بعد، تعلم عبر الإنترنت، دفع غير نقدي.</li>
+      <li>٣ تقنيات ناشئة: قيادة ذاتية (+ حوسبة طرفية)، AR/VR، حوسبة كمومية.</li>
+      <li>AR = يضيف على الواقع. VR = يستبدل الواقع.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">🔗</span> مصادر هذا الدرس</h3>
+    <ul class="srclist">
+      <li><b>كتاب الوزارة نفسه:</b> «البرمجة والذكاء الاصطناعي — الصف الثاني بكالوريا، الجزء الأول»، الدرس ١-١، صفحة ٤ – ١١. محتوى الدرس (الجدول، التعريفات، قانون مور، التقنيات الناشئة) منقول من الكتاب مباشرة.
+        <div class="mono">egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Programming-ArtificialIntelligence-Ar-EB-part1.pdf</div></li>
+      <li>فهرس الكتاب الرسمي (صفحة المحتويات) لتأكيد أرقام الصفحات واسم الوحدة.</li>
+      <li>أمثلة الحياة اليومية والتشبيهات: <b>شرح إضافي مني</b>، مش من الكتاب.</li>
+    </ul>
+  </div>
+
+  <div class="rowflex" style="margin-top:16px">
+    <button class="btn lessonDone" data-lesson="1" type="button">خلصت الدرس ده ✓</button>
+    <a class="btn ghost" href="#lesson2" style="text-decoration:none;display:inline-flex;align-items:center">الدرس اللي بعده ←</a>
+  </div>
+</section>
+
+<section class="lesson" id="lesson2">
+  <div class="lesson-head" style="--ac:var(--u2)">
+    <div class="tag">LESSON 1-2 • صفحة ١٢ – ١٧ في الكتاب</div>
+    <h2>كيف يعمل الذكاء الاصطناعي</h2>
+    <p><b>السؤال الرئيسي في الكتاب:</b> ما هو الذكاء الاصطناعي، وكيف يرتبط التعلم الآلي والتعلم العميق والذكاء الاصطناعي التوليدي ببعضهم البعض؟</p>
+    <p style="margin-top:10px"><b>المفاهيم الأساسية:</b> الذكاء الاصطناعي (AI) • التعلم الآلي (ML) • التعلم العميق (DL) • الشبكات العصبية • الذكاء الاصطناعي التوليدي (GenAI) • الهلوسة</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> أولًا: إيه هو «الذكاء الاصطناعي»؟</h3>
+    <div class="srcline">📕 من الكتاب — ص ١٣</div>
+    <p class="bookq">«الذكاء الاصطناعي (AI): مجال يضم أنظمة حاسوبية تستطيع تنفيذ مهام مثل التعلم من البيانات، والتنبؤ، والتعرف، وتوليد المحتوى، واتخاذ القرارات أو دعمها».</p>
+    <p>خد بالك من كلمة <b>مجال</b>. يعني مش برنامج واحد، ولا تطبيق واحد. ده <b>باب كبير</b> جواه حاجات كتير مختلفة.</p>
+    <p>الكتاب بيقول أمثلة على المهام دي: <b>التعرف على الكلام، والتعرف على الصور، والترجمة</b>.</p>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي</div>
+      <p>إنت بتستخدم الذكاء الاصطناعي من غير ما تسميه كده. لما تكتب رسالة والموبايل يقترح عليك الكلمة اللي بعدها، ده AI. لما تفتح يوتيوب يلاقي مقاطع على مزاجك، ده AI. لما تتكلم مع المساعد الصوتي، ده AI.</p>
+      <p>كلهم مختلفين في الشغل، بس كلهم داخلين تحت نفس الباب الكبير.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> التشبيه اللي هيمشي معانا: المطبخ</h3>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي — تشبيه الدرس</div>
+      <p>هنتخيل الذكاء الاصطناعي <b>مطبخ كبير</b>.</p>
+      <p><b>المطبخ كله</b> = الذكاء الاصطناعي. فيه أدوات كتير وأقسام كتير.</p>
+      <p><b>الطباخ اللي بيتعلم من التجربة</b> = التعلم الآلي. مش ماشي على وصفة محفوظة حرف بحرف، هو بيبص على أطباق كتير اتعملت قبل كده ويستنتج الطريقة.</p>
+      <p><b>الطباخ اللي بيشتغل بطبقات من الخطوات فوق بعض</b> = التعلم العميق. طبقة بتقطّع، وطبقة بتخلط، وطبقة بتطبخ، وطبقة بتزيّن. كل طبقة بتاخد نتيجة اللي قبلها وتبني عليها.</p>
+      <p><b>الطباخ اللي يطلّع طبق جديد من دمّه</b> = الذكاء الاصطناعي التوليدي. مش بيعيد طبق موجود، هو بيصنع حاجة جديدة من اللي اتعلمه.</p>
+      <p>كلهم في <b>نفس المطبخ</b>. مفيش واحد منهم بره المطبخ. ده الفكرة اللي الدرس كله بيدور عليها.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> تانيًا: الأربع كلمات بالترتيب</h3>
+    <div class="srcline">📕 من الكتاب — ص ١٤</div>
+
+    <p><b>١) الذكاء الاصطناعي (AI)</b> — المجال الواسع. أي نظام بيعمل مهام «ذكية»: يتعلم، يتنبأ، يتعرّف، يولّد محتوى، يساعد في قرار.</p>
+
+    <p style="margin-top:14px"><b>٢) التعلم الآلي (ML)</b> — <b>فرع</b> من الذكاء الاصطناعي. النماذج فيه بتتعلم <b>أنماطًا من البيانات</b> علشان تعمل تنبؤات أو تصنيفات أو تدعم قرارات، <b>بدلًا من برمجة كل قاعدة صراحة</b>.</p>
+    <p>أمثلة الكتاب: تصنيف الرسائل المزعجة، وتوصية المنتجات.</p>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي — «بدل برمجة كل قاعدة» يعني إيه؟</div>
+      <p>تخيل إنك عايز برنامج يعرف الرسالة دي مزعجة ولا لأ. تقدر تكتب قواعد بإيدك: لو فيها كلمة «اربح» يبقى مزعجة. بس الناس بتغيّر كلامها كل يوم، فالقواعد دي هتفشل بسرعة.</p>
+      <p>التعلم الآلي بيعمل العكس: إنت بتديه <b>آلاف الرسائل</b>، مزعجة وسليمة، وهو بيستنتج القواعد بنفسه من الأمثلة. إنت ما كتبتش القاعدة، هو اللي اكتشفها.</p>
+    </div>
+
+    <p style="margin-top:14px"><b>٣) التعلم العميق (DL)</b> — <b>أسلوب</b> من أساليب التعلم الآلي. بيعتمد على <b>شبكات عصبية متعددة الطبقات</b>، ويقدر يتعلم تمثيلات وأنماطًا معقدة من البيانات.</p>
+    <p>أمثلة الكتاب: تحليل الصور، والتعرف على الكلام.</p>
+    <p><b>والشبكة العصبية (ANN)</b> — نموذج حاسوبي مستوحى <b>بصورة مبسطة</b> من فكرة ترابط العصبونات. بيتكون من وحدات مترابطة، و<b>أوزانها بتتغير أثناء التدريب</b> علشان تتعلم الأنماط.</p>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي</div>
+      <p>خد بالك من كلمة «بصورة مبسطة». الشبكة العصبية <b>مش نسخة من المخ</b>. هي فكرة مستوحاة منه، زي ما الطيارة مستوحاة من العصفور ومش عصفور.</p>
+      <p>و«الطبقات» معناها ببساطة: الصورة بتعدي على مراحل. المرحلة الأولى تشوف الخطوط. اللي بعدها تجمّع الخطوط في أشكال. اللي بعدها تجمّع الأشكال في وش. وهكذا لحد ما تعرف مين في الصورة.</p>
+    </div>
+
+    <p style="margin-top:14px"><b>٤) الذكاء الاصطناعي التوليدي (GenAI)</b> — أنظمة <b>بتنشئ محتوى جديدًا</b>: نصوص، صور، صوت، برمجيات. وبتعتمد على <b>الأنماط اللي اتعلمتها من بيانات التدريب</b>.</p>
+    <p>وأغلب أنظمته الحديثة بتعتمد على <b>التعلم العميق</b>. أمثلة الكتاب: <span class="mono">ChatGPT</span> وأدوات توليد الصور.</p>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي</div>
+      <p>الفرق العملي: أداة «تصنّف» بتقولك الرسالة دي مزعجة ولا لأ. أداة «تولّد» بتكتبلك الرسالة نفسها. الأولى تصنيف، والتانية توليد.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> تالتًا: العلاقة بينهم (أهم جزء في الدرس)</h3>
+    <div class="srcline">📕 من الكتاب — ص ١٤</div>
+    <p class="bookq">«التعلم الآلي فرع من الذكاء الاصطناعي، والتعلم العميق أسلوب ضمن التعلم الآلي، وتعتمد غالبية تطبيقات الذكاء الاصطناعي التوليدي الحديثة على نماذج التعلم العميق».</p>
+    <div class="golden" style="margin:16px 0">
+      <span class="g1">الذكاء الاصطناعي</span> ← <span class="g2">التعلم الآلي</span> ← <span class="g3">التعلم العميق</span> ← <span style="color:var(--u4)">الذكاء الاصطناعي التوليدي</span>
+    </div>
+    <p>اقرا السهم كده: «جواه». يعني التعلم الآلي <b>جوه</b> الذكاء الاصطناعي، والتعلم العميق <b>جوه</b> التعلم الآلي، والتوليدي الحديث بيعتمد على التعلم العميق.</p>
+    <div class="note warn">
+      <p><b>⚠️ تحذير الكتاب نفسه:</b> دي <b>علاقة تعليمية مبسطة</b>، ومينفعش تفهمها على إنها «تسلسل احتواء صارم في كل حالة». يعني مش كل حاجة في الدنيا مرسومة بالمسطرة كده. الفكرة إنها مفاهيم <b>متداخلة ومترابطة</b>، مش أربع تقنيات منفصلة تمامًا.</p>
+    </div>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي — طب ليه الكتاب بيقول «مبسطة»؟</div>
+      <p>لأن في الدنيا الحقيقية في أنظمة بتجمع أكتر من أسلوب مع بعض، وفي أدوات توليد مش مبنية على التعلم العميق بالكامل. فالتقسيم ده للفهم والامتحان، مش خريطة كاملة للواقع.</p>
+    </div>
+    <p style="margin-top:14px">وحاجة كمان مهمة في الدرس: <b>معظم أنظمة الذكاء الاصطناعي الحالية ضيقة النطاق</b> — مصممة لمهمة محددة أو مجموعة محدودة من المهام. مش «عقل عام» بيعرف يعمل كل حاجة.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> رابعًا: الهلوسة — أخطر كلمة في الدرس</h3>
+    <div class="srcline">📕 من الكتاب — ص ١٧ (هدف التعلم) وص ٢١ (تعريف)</div>
+    <p><b>الهلوسة</b> = إن النظام التوليدي يطلّع <b>معلومة غير صحيحة أو غير مدعومة، لكنها تبدو مقنعة</b>.</p>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي — التشبيه</div>
+      <p>زي صاحبك اللي بيحكي القصة بثقة كاملة وهو ناسي نصها ومخترع النص التاني. هو مش بيحاول يضحك عليك، هو بس بيطلّع كلام <b>يبدو معقول</b>.</p>
+      <p>علشان كده الخطر مش في إنه يقول «مش عارف». الخطر في إنه يقول جملة سليمة الشكل، وأنت تصدّقها وتكتبها في تقرير مدرسي.</p>
+    </div>
+    <p><b>إيه اللي المفروض تعمله؟</b> الكتاب بيقول: <b>تحقق من المخرجات ومصادرها</b>. يعني متاخدش الناتج كإجابة نهائية، دور على المصدر بنفسك.</p>
+    <p>وفي سؤال مهم في الدرس: <b>ليه النظام بيلاقي صعوبة مع حاجة نادرًا ما شافها في بياناته؟</b> لأنه بيتعلم من الأنماط اللي في البيانات. الحاجة اللي ما شافهاش كتير، أو ما شافهاش خالص، ما عندهوش نمط عنها، فيبقى تخمينه ضعيف.</p>
+  </div>
+
+  <div class="card" style="border-color:rgba(251,113,133,.45)">
+    <h3><span class="dot">⚠</span> فخاخ الامتحان والأخطاء الشائعة</h3>
+    <ol class="simple">
+      <li><b>«الذكاء الاصطناعي والتعلم الآلي لهم نفس المعنى»</b> — غلط. الذكاء الاصطناعي مجال واسع، والتعلم الآلي <b>فرع</b> منه. (ده سؤال موجود في الكتاب حرفيًا).</li>
+      <li><b>«التعلم العميق تقنية مختلفة تمامًا عن التعلم الآلي»</b> — غلط. هو <b>أسلوب ضمن</b> التعلم الآلي.</li>
+      <li><b>«التوليدي بيولّد بيانات من غير تعلم آلي»</b> — غلط. أغلب الأنظمة الحديثة بتعتمد على التعلم العميق.</li>
+      <li><b>عكس الترتيب</b>: حد يقول «التوليدي &gt; العميق &gt; الآلي &gt; الذكاء الاصطناعي». الترتيب الصح من الأوسع للأضيق: <b>AI &gt; ML &gt; DL &gt; GenAI</b>.</li>
+      <li><b>خلط التصنيف بالتوليد</b>: مرشّح الرسائل المزعجة <b>مش</b> مثال على الذكاء الاصطناعي التوليدي. هو تصنيف.</li>
+      <li><b>«الشبكة العصبية نسخة من المخ البشري»</b> — غلط. مستوحاة <b>بصورة مبسطة</b>.</li>
+      <li><b>«الهلوسة = النظام بيكدب عن قصد»</b> — مش دقيق. الهلوسة ناتج يبدو مقنع لكنه غير صحيح أو غير مدعوم.</li>
+    </ol>
+  </div>
+
+  <div class="lab" style="--ac:var(--u2)">
+    <span class="simtag">🧪 محاكاة مبسطة — بيانات وهمية</span>
+    <h3>معمل ٢: رتّب الدواير، واكتشف الهلوسة</h3>
+
+    <h4 style="margin:16px 0 4px;font-family:Cairo">أ) رتّب من الأوسع للأضيق</h4>
+    <p class="hintline" style="color:var(--dim);font-size:14px">دوس على الأوسع الأول. آخر واحد هو الأضيق.</p>
+    <div class="tl" id="nlSlots"></div>
+    <div class="pickrow" id="nlPool"></div>
+    <div class="rowflex"><button class="btn ghost small" id="nlReset" type="button">من الأول</button></div>
+    <div class="feedback" id="nlFb"></div>
+
+    <h4 style="margin:24px 0 4px;font-family:Cairo">ب) اكتشف الهلوسة</h4>
+    <p>ده رد <b>وهمي</b> من أداة ذكاء اصطناعي توليدي على سؤال عن موضوع مدرسي. فيه جملة واحدة «هلوسة». دوس عليها.</p>
+    <div class="sim">
+      <p style="margin:0 0 8px;color:var(--dim);font-size:14px">السؤال: «اكتبلي معلومتين عن الحوسبة السحابية».</p>
+      <div class="pickrow" id="halPool" style="flex-direction:column;align-items:stretch">
+        <button type="button" data-h="0">«الحوسبة السحابية معناها إنك تستخدم موارد حاسب وتخزين عبر الإنترنت، من غير ما تمتلك الأجهزة بنفسك.»</button>
+        <button type="button" data-h="1">«الحوسبة السحابية ظهرت بشكل واسع من العقد الثاني من الألفية فصاعدًا.»</button>
+        <button type="button" data-h="2">«٨٧٪ من طلاب مصر بيستخدموا الحوسبة السحابية في المذاكرة، وده جاء في تقرير وزارة الاتصالات سنة ٢٠١٩ صفحة ٤٣.»</button>
+      </div>
+      <div class="feedback" id="halFb"></div>
+    </div>
+  </div>
+
+  <div class="card" style="border-color:rgba(163,230,53,.45)">
+    <h3><span class="dot">✓</span> خلاصة سريعة للمراجعة</h3>
+    <ul class="plain">
+      <li><b>AI</b> = المجال الواسع: تعلم، تنبؤ، تعرف، توليد، دعم قرار.</li>
+      <li><b>ML</b> = فرع من AI، بيتعلم أنماط من البيانات بدل برمجة كل قاعدة صراحة.</li>
+      <li><b>DL</b> = أسلوب من ML، بشبكات عصبية متعددة الطبقات.</li>
+      <li><b>GenAI</b> = بينشئ محتوى جديد، وأغلب أنظمته الحديثة على التعلم العميق.</li>
+      <li>الترتيب: AI ← ML ← DL ← GenAI، وعلاقة تعليمية مبسطة مش احتواء صارم.</li>
+      <li>معظم الأنظمة الحالية <b>ضيقة النطاق</b>.</li>
+      <li><b>الهلوسة</b> = معلومة تبدو مقنعة لكنها غير صحيحة أو غير مدعومة. الحل: تحقق من المصدر.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">🔗</span> مصادر هذا الدرس</h3>
+    <ul class="srclist">
+      <li><b>كتاب الوزارة:</b> الدرس ١-٢ «كيف يعمل الذكاء الاصطناعي»، صفحة ١٢ – ١٧. التعريفات الأربعة، والشكل 1.2.1، وتعريف الهلوسة، وأمثلة ChatGPT — كلها من الكتاب.</li>
+      <li>تشبيه المطبخ وأمثلة الحياة اليومية: <b>شرح إضافي مني</b>.</li>
+      <li>«علاقة تعليمية مبسطة وليست تسلسل احتواء صارم»: نص الكتاب ص ١٤ و١٦.</li>
+    </ul>
+  </div>
+
+  <div class="rowflex" style="margin-top:16px">
+    <button class="btn lessonDone" data-lesson="2" type="button">خلصت الدرس ده ✓</button>
+    <a class="btn ghost" href="#lesson3" style="text-decoration:none;display:inline-flex;align-items:center">الدرس اللي بعده ←</a>
+  </div>
+</section>
+
+<section class="lesson" id="lesson3">
+  <div class="lesson-head" style="--ac:var(--u3)">
+    <div class="tag">LESSON 1-3 • صفحة ١٨ – ٢٣ في الكتاب</div>
+    <h2>الذكاء الاصطناعي في الحياة اليومية والصناعة</h2>
+    <p><b>السؤال الرئيسي في الكتاب:</b> أين يُستخدم الذكاء الاصطناعي في الحياة اليومية والصناعة، وما الذي يبرع فيه، وما الذي يتطلب الحذر؟</p>
+    <p style="margin-top:10px"><b>المفاهيم الأساسية:</b> نظام التوصية • المساعد الصوتي • الترجمة الآلية • التعرف على الوجه • الذكاء الاصطناعي للتشخيص بالصور • الصيانة التنبؤية • مشكلة الصندوق الأسود • الهلوسة</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> التشبيه اللي هيمشي معانا: المساعد الشاطر</h3>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي — تشبيه الدرس</div>
+      <p>تخيل إنك عندك <b>مساعد شغال في مطعم</b>، وهو سريع جدًا وشاطر جدًا في حاجة واحدة: <b>إنه يلاحظ الأنماط</b>. يعرف من وش الزبون إنه مستعجل، ويعرف من الأوردر إنه بيحب الحلو.</p>
+      <p>بس المساعد ده <b>مش مسؤول</b>. لو الزبون عنده حساسية من حاجة، مين اللي يقرر؟ مين اللي يتحمل الغلط لو الطلب طلع وحش؟ <b>المدير</b>.</p>
+      <p>ده بالظبط الذكاء الاصطناعي: <b>بارع في الأنماط، محتاج مدير في الحكم</b>. الدرس كله بيقول الجملة دي بشكل أو بآخر.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> أولًا: في الحياة اليومية — ٤ خدمات</h3>
+    <div class="srcline">📕 من الكتاب — ص ١٩ (جدول الخدمات)</div>
+    <p>الكتاب بيقول: «العديد من تقنيات الذكاء الاصطناعي مستخدمة بالفعل من حولنا». وبيعرض أربع خدمات:</p>
+
+    <div class="eras">
+      <div class="era" style="--ac:var(--u1)">
+        <div class="when">أنظمة<br>التوصية</div>
+        <div class="what"><b>بتتنبأ بالتفضيلات من بيانات السلوك السابق، وتعرض التوصيات</b>
+          <small>أمثلة الكتاب: يوتيوب، أمازون، سبوتيفاي. المصطلح: نظام التوصية (Recommendation System).</small></div>
+      </div>
+      <div class="era" style="--ac:var(--u2)">
+        <div class="when">المساعدات<br>الصوتية</div>
+        <div class="what"><b>تتعرف على الصوت، وتفهم الأوامر، وتنفذها</b>
+          <small>أمثلة الكتاب: سيري (Siri)، مساعد جوجل، وغيرهما.</small></div>
+      </div>
+      <div class="era" style="--ac:var(--u3)">
+        <div class="when">الترجمة<br>الآلية</div>
+        <div class="what"><b>بتترجم النص تلقائيًا إلى لغات مختلفة</b>
+          <small>أمثلة الكتاب: Google Translate، DeepL، وغيرهما. المصطلح: الترجمة الآلية (Machine Translation).</small></div>
+      </div>
+      <div class="era" style="--ac:var(--u4)">
+        <div class="when">التعرف<br>على الوجه</div>
+        <div class="what"><b>بيكشف وجوه الأشخاص في الصور ويتعرف عليها تلقائيًا</b>
+          <small>مثال الكتاب: فتح الهاتف الذكي.</small></div>
+      </div>
+    </div>
+
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي — من يومك</div>
+      <p>فتحت يوتيوب لقيت فيديو على مزاجك؟ ده نظام توصية. قلت «يا سيري» فرد عليك؟ ده مساعد صوتي. ترجمت منشور بلغة تانية؟ دي ترجمة آلية. فتحت الموبايل بوشك؟ ده تعرف على الوجه.</p>
+      <p>أربع خدمات مختلفة، كلهم بيستخدموا نفس «المساعد الشاطر» اللي بيلاحظ الأنماط.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> تانيًا: في الصناعة — ٤ قطاعات</h3>
+    <div class="srcline">📕 من الكتاب — ص ٢٠ (جدول القطاعات)</div>
+    <div class="eras">
+      <div class="era" style="--ac:var(--u1)">
+        <div class="when">الرعاية<br>الصحية</div>
+        <div class="what"><b>التشخيص بالصور</b>
+          <small>الكشف عن الأمراض من صور الأشعة السينية والتصوير المقطعي، ودعم اكتشاف الأدوية.</small></div>
+      </div>
+      <div class="era" style="--ac:var(--u3)">
+        <div class="when">الزراعة</div>
+        <div class="what"><b>التنبؤ بموعد الحصاد، والكشف عن الآفات والأمراض</b>
+          <small>يعني النظام يساعد المزارع يعرف امتى يحصد، وإيه اللي بيضرب المحصول.</small></div>
+      </div>
+      <div class="era" style="--ac:var(--u2)">
+        <div class="when">التصنيع</div>
+        <div class="what"><b>أتمتة فحص جودة المنتج، والصيانة التنبؤية</b>
+          <small>الصيانة التنبؤية = استخدام البيانات للتنبؤ بأعطال الآلات أو المعدات <b>قبل وقوعها</b>.</small></div>
+      </div>
+      <div class="era" style="--ac:var(--u4)">
+        <div class="when">الخدمات<br>اللوجستية</div>
+        <div class="what"><b>تحسين مسارات التوصيل</b>
+          <small>يعني أقصر طريق، وأقل وقت، وتوصيل أكتر في نفس اليوم.</small></div>
+      </div>
+    </div>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي — الصيانة التنبؤية بمثال</div>
+      <p>المصنع عنده ماكينة. بدل ما يستنى لحد ما تبوظ وتوقف خط الإنتاج كله، النظام بيسمع صوتها ودرجة حرارتها كل يوم. لما الأرقام تبدأ تخرج عن نمطها المعتاد، يقول «المضخة دي هتبوظ بعد أسبوع».</p>
+      <p>زي الطبيب اللي بيلاحظ إن ضغطك بدأ يعلى قبل ما تحس بأي حاجة.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> تالتًا: يبرع في إيه؟ ويتطلب الحذر في إيه؟</h3>
+    <div class="srcline">📕 من الكتاب — ص ٢٠ – ٢١</div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="note tip">
+        <b>✅ ما يبرع فيه</b>
+        <ul class="plain" style="margin:8px 0 0">
+          <li>إيجاد وتصنيف الأنماط في البيانات المعقدة (صور ونصوص).</li>
+          <li>التعرف على الصور والأصوات والنصوص، وتوليد بعض أنواع المحتوى.</li>
+          <li>الاستدلال الاحتمالي والتنبؤ استنادًا إلى البيانات.</li>
+        </ul>
+      </div>
+      <div class="note warn">
+        <b>⚠️ ما يتطلب الحذر</b>
+        <ul class="plain" style="margin:8px 0 0">
+          <li>القرارات ذات البعد الأخلاقي اللي قد تؤدي لتمييز أو تحيز.</li>
+          <li>التعامل مع المعلومات الشخصية والبيانات الحساسة.</li>
+          <li>القرارات عالية الأثر، وتحديد المسؤولية عن نتائجها.</li>
+          <li>دقة النتائج لما بيانات التدريب غير كافية أو غير ممثلة أو متحيزة.</li>
+          <li>توليد معلومات غير صحيحة تبدو مقنعة (الهلوسة).</li>
+          <li>قضايا الحقوق عند استخدام أعمال محمية بحقوق المؤلف كبيانات تدريب.</li>
+          <li>فقدان الوضوح حول كيفية اتخاذ الحكم (<b>مشكلة الصندوق الأسود</b>).</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:14px"><b>مشكلة الصندوق الأسود</b> = لما يكون من غير الواضح <b>كيف</b> وصل الذكاء الاصطناعي لحكمه. مش معناها إن الجهاز لونه أسود، ولا إن قاعدة البيانات مقفولة. معناها إن الطريق اللي وصل بيه للقرار مش ظاهر.</p>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي</div>
+      <p>ولو رجعنا لتشبيه المساعد: المساعد بيقولك «الزبون ده مش هيدفع». تسأله ليه؟ يقولك «حاسس». المشكلة مش إنه غلط بالضرورة، المشكلة إنك <b>مش قادر تتأكد</b> ولا تصحح.</p>
+    </div>
+    <p style="margin-top:14px"><b>وليه الحكم البشري ضروري؟</b> لأن الكتاب بيقول: الذكاء الاصطناعي قد يخطئ أو ينتج نتائج متحيزة، فلازم التحقق من مخرجاته، <b>خصوصًا في الاستخدامات اللي بتأثر في حياة الأشخاص وحقوقهم</b>.</p>
+    <p>وكل ما أثر الخطأ أو القرار يبقى أعلى، كل ما الحاجة للإشراف البشري تزيد.</p>
+  </div>
+
+  <div class="card" style="border-color:rgba(251,113,133,.45)">
+    <h3><span class="dot">⚠</span> فخاخ الامتحان والأخطاء الشائعة</h3>
+    <ol class="simple">
+      <li><b>«الترجمة الآلية نظام بيترجم فيه البشر يدويًا»</b> — غلط، وده فخ من الكتاب حرفيًا. هي ترجمة <b>تلقائية</b> بالنظام.</li>
+      <li><b>«إيجاد الأنماط وتصنيفها» من حاجات الحذر</b> — غلط. دي من <b>ما يبرع فيه</b>، مش من الحذر.</li>
+      <li><b>«ينفع نترك الأحكام الأخلاقية بالكامل للذكاء الاصطناعي»</b> — غلط. ده عكس الدرس كله.</li>
+      <li><b>خلط القطاعات</b>: التشخيص بالصور = رعاية صحية. الكشف عن الآفات = زراعة. فحص الجودة والصيانة التنبؤية = تصنيع. مسارات التوصيل = لوجستية.</li>
+      <li><b>«الصندوق الأسود معناه الجهاز معطّل»</b> — غلط. هو عدم وضوح <b>طريقة</b> الوصول للحكم.</li>
+      <li><b>«التوصية = بحث»</b> — مش دقيق. نظام التوصية بيتنبأ بالتفضيلات من <b>سلوكك السابق</b> ويعرض توصيات.</li>
+      <li><b>الحذر مش معناه إن النظام ضعيف</b>. هو بارع فعلًا، بس الحكم النهائي والمسؤولية مش شغله.</li>
+    </ol>
+  </div>
+
+  <div class="lab" style="--ac:var(--u3)">
+    <span class="simtag">🧪 محاكاة مبسطة — بيانات وهمية</span>
+    <h3>معمل ٣: وزّع على القطاعات، وافصل «يبرع» من «حذر»</h3>
+
+    <h4 style="margin:16px 0 4px;font-family:Cairo">أ) كل مثال يخص أي قطاع؟</h4>
+    <div class="sortrow" id="sectRows"></div>
+    <div class="feedback" id="sectFb"></div>
+
+    <h4 style="margin:24px 0 4px;font-family:Cairo">ب) ده من «يبرع» ولا من «يتطلب الحذر»؟</h4>
+    <div class="sortrow" id="capRows"></div>
+    <div class="feedback" id="capFb"></div>
+  </div>
+
+  <div class="card" style="border-color:rgba(163,230,53,.45)">
+    <h3><span class="dot">✓</span> خلاصة سريعة للمراجعة</h3>
+    <ul class="plain">
+      <li>٤ خدمات يومية: <b>توصية</b>، <b>مساعد صوتي</b>، <b>ترجمة آلية</b>، <b>تعرف على الوجه</b>.</li>
+      <li>٤ قطاعات: <b>صحة</b> (تشخيص بالصور)، <b>زراعة</b> (حصاد وآفات)، <b>تصنيع</b> (جودة وصيانة تنبؤية)، <b>لوجستية</b> (مسارات توصيل).</li>
+      <li>يبرع في: الأنماط، التعرف، التنبؤ الاحتمالي.</li>
+      <li>يتطلب حذرًا في: الأخلاق والتحيز، الخصوصية، القرارات عالية الأثر، جودة البيانات، الهلوسة، حقوق المؤلف، الصندوق الأسود.</li>
+      <li>الحكم البشري ضروري، وكل ما القرار أثرُه أعلى، كل ما الإشراف البشري أوجب.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">🔗</span> مصادر هذا الدرس</h3>
+    <ul class="srclist">
+      <li><b>كتاب الوزارة:</b> الدرس ١-٣ «الذكاء الاصطناعي في الحياة اليومية والصناعة»، صفحة ١٨ – ٢٣. جداول الخدمات والقطاعات وقائمتي «يبرع/حذر» وتعريف الصندوق الأسود من الكتاب.</li>
+      <li>تشبيه المساعد والمطعم، وأمثلة يومية إضافية: <b>شرح إضافي مني</b>.</li>
+    </ul>
+  </div>
+
+  <div class="rowflex" style="margin-top:16px">
+    <button class="btn lessonDone" data-lesson="3" type="button">خلصت الدرس ده ✓</button>
+    <a class="btn ghost" href="#lesson4" style="text-decoration:none;display:inline-flex;align-items:center">الدرس اللي بعده ←</a>
+  </div>
+</section>
+
+<section class="lesson" id="lesson4">
+  <div class="lesson-head" style="--ac:var(--u4)">
+    <div class="tag">LESSON 1-4 • صفحة ٢٤ – ٣٠ في الكتاب</div>
+    <h2>القضايا الأخلاقية المتعلقة بالذكاء الاصطناعي</h2>
+    <p><b>السؤال الرئيسي في الكتاب:</b> ما القضايا الأخلاقية التي تنشأ مع انتشار الذكاء الاصطناعي، وما المبادئ التي ينبغي أن توجه كيفية استخدامنا له؟</p>
+    <p style="margin-top:10px"><b>المفاهيم الأساسية:</b> التحيز الخوارزمي • بيانات التدريب • التعرف على الوجه • الخصوصية • الذكاء الاصطناعي القابل للتفسير (XAI) • مشكلة الصندوق الأسود • المسؤولية • العدالة • الشفافية • حماية الخصوصية • المساءلة</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> التشبيه اللي هيمشي معانا: قواعد المرور</h3>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي — تشبيه الدرس</div>
+      <p>الشارع فيه عربيات كتير. علشان محدش يدوس حد، بنحتاج <b>قواعد مرور</b>. مش علشان نمنع الناس تسوق، لكن علشان السواقة تبقى آمنة للكل.</p>
+      <p>نفس الكلام مع الذكاء الاصطناعي: النظام بيشتغل، والناس بتستفيد، بس محتاجين <b>أربع قواعد</b> تحمي الناس منه.</p>
+      <p><b>العدالة</b> = كل الناس لها نفس الحق في الطريق، مفيش حد بيتظلم.</p>
+      <p><b>الشفافية</b> = الإشارات واضحة وكل واحد عارف معنى الضوء الأحمر والأخضر.</p>
+      <p><b>حماية الخصوصية</b> = مش أي حد يقدر يبص على بياناتك أو يوقفك وياخد أوراقك.</p>
+      <p><b>المساءلة</b> = فيه رقم لوحة، فلو حد غلط بنعرف مين ونحاسبه.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> أولًا: التحيز الخوارزمي</h3>
+    <div class="srcline">📕 من الكتاب — ص ٢٥</div>
+    <p class="bookq">«التحيز الخوارزمي: انحراف أو نمط قد يؤدي إلى نتائج غير عادلة أو ضارة، ويمكن أن ينشأ من البيانات، أو تصميم النظام، أو طريقة استخدامه، أو السياق البشري والاجتماعي».</p>
+    <p>خد بالك من حاجة مهمة جدًا هنا: التحيز <b>مش من البيانات بس</b>. الكتاب بيقول أربع مصادر:</p>
+    <ol class="simple">
+      <li><b>البيانات</b> — الأمثلة اللي النظام اتعلم منها.</li>
+      <li><b>تصميم النظام</b> — إزاي اتبنى وإيه المتغيرات اللي اتدخلت فيه.</li>
+      <li><b>طريقة استخدامه</b> — النظام كويس، بس بيتستخدم في حاجة غلط.</li>
+      <li><b>السياق البشري والاجتماعي</b> — المجتمع نفسه فيه نزعات، والنظام بيعكسها.</li>
+    </ol>
+    <p>أمثلة الكتاب: نظام توظيف بيفضّل فئة بصورة غير عادلة، أو نظام تعرف على الوجه بيقل دقته مع فئات معينة.</p>
+
+    <p style="margin-top:14px"><b>بيانات التدريب</b> هي الأمثلة اللي بيتعلم منها النظام أنماطه قبل استخدامه. وكل ما تمثيلها للواقع يبقى أقل، كل ما احتمال تحيز مخرجاته يزيد.</p>
+    <p>والكتاب بيسمّي سببين رئيسيين:</p>
+    <ul class="plain">
+      <li>بيانات تدريب متحيزة: بيانات غير كافية عن سمات معينة، أو انعكاس نزعات تمييزية سابقة في البيانات.</li>
+      <li>التحيز الداخل من طريقة بناء النظام: اختيار غير مناسب للمتغيرات، أو <b>متغير بديل</b> بيمثل بشكل غير مباشر سمة محمية، أو تصميم النموذج نفسه.</li>
+    </ul>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي — «متغير بديل» يعني إيه؟</div>
+      <p>تخيل نظام توظيف شايل اسم الشخص وجنسه من البيانات، فبيبدو «محايد». بس بيستخدم «الحي اللي ساكن فيه» كمتغير. ولو الحي ده مرتبط بفئة معينة في المجتمع، يبقى النظام بيرجع يفرّق من الباب الخلفي.</p>
+      <p>ده معناه إن شيل المعلومات الحساسة مش كفاية لوحدها.</p>
+    </div>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي — مثال بسيط للتحيز في البيانات</div>
+      <p>نظام بيتعلم يشوف «مين بيشتري عربيات». درّبته على بيانات من ناس اشتروا قبل كده، وكان ٩٠٪ منهم رجالة. النظام هيتعلم إن «الراجل هو المشتري»، وبيقلل توصياته للستات.</p>
+      <p>النظام مش بيكره حد. هو بس <b>كرّر النمط اللي اتعلمه</b>. وده بالظبط اللي الكتاب بيقوله: بيانات متحيزة ← نتائج غير عادلة.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> تانيًا: قضايا الخصوصية</h3>
+    <div class="srcline">📕 من الكتاب — ص ٢٦</div>
+    <p>الكتاب بيذكر قضيتين أساسيتين:</p>
+    <div class="grid2" style="margin-top:10px">
+      <div class="note warn"><b>١) المراقبة بالتعرف على الوجه</b><p>الكاميرات في الأماكن العامة تقدر تتعرف على الأفراد وتتبعهم.</p></div>
+      <div class="note warn"><b>٢) الجمع الجماعي للبيانات الشخصية</b><p>بيتجمع ويتحلل كميات كبيرة من بيانات السلوك عبر الإنترنت.</p></div>
+    </div>
+    <p style="margin-top:12px"><b>الخصوصية</b> = التحكم في البيانات الشخصية التي تتم مشاركتها.</p>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي</div>
+      <p>لاحظ إن المشكلة مش إن الكاميرا موجودة. المشكلة إن <b>حد بيعرف مين إنت فين وإمتى</b> من غير موافقتك.</p>
+      <p>وكلمة «التحكم» هي المفتاح: الخصوصية مش «مفيش بيانات»، الخصوصية إنك إنت اللي تعرف إيه اللي بيتاخد عنك ومين بيستخدمه وليه.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> تالتًا: XAI والمسؤولية والمساءلة والشفافية</h3>
+    <div class="srcline">📕 من الكتاب — ص ٢٦</div>
+    <p>هنا في أربع كلمات الناس بتلخبط بينهم كتير. ركّز معايا:</p>
+    <ol class="simple">
+      <li><b>الذكاء الاصطناعي القابل للتفسير (XAI)</b> — أساليب تساعد البشر على فهم <b>العوامل اللي أسهمت</b> في وصول النظام لمخرج أو قرار. لما آلية الوصول للنتيجة تكون غير واضحة، يصعب تقييمها واكتشاف الأخطاء أو التحيز.</li>
+      <li><b>المسؤولية (Responsibility)</b> — تحديد أدوار وواجبات الأطراف المرتبطة بتطوير النظام وتشغيله واستخدامه: المطوّر، والجهة المشغّلة، والمستخدم. والكتاب بيأكد: <b>لا يوجد توزيع واحد للمسؤولية يصلح لكل السياقات</b>.</li>
+      <li><b>المساءلة (Accountability)</b> — تحديد الجهات المسؤولة عن النظام وقراراته وآثاره، وإمكان محاسبتها وفق أدوارها.</li>
+      <li><b>الشفافية (Transparency)</b> — إتاحة معلومات واضحة ومناسبة عن النظام واستخدامه وعملية اتخاذ القرار وحدوده.</li>
+    </ol>
+    <div class="note warn">
+      <p><b>⚠️ ملاحظة الكتاب المهمة:</b> «المساءلة ليست القدرة على شرح القرار — تلك وظيفة الذكاء الاصطناعي القابل للتفسير (XAI) — بل تحديد <b>مَن يُحاسَب</b> على النتيجة».</p>
+      <p>يعني: XAI بيفسّر <b>ليه</b> حصل القرار. المساءلة بتقول <b>مين</b> هيتحاسب. الاتنين مش حاجة واحدة.</p>
+    </div>
+    <div class="xblock">
+      <div class="xtag">🧠 شرح إضافي — بمثال بسيط</div>
+      <p>مدرسة ركّبت كاميرا بتتعرف على الوجوه لتسجيل الحضور، والكاميرا غلطت وقالت إن طالب غايب.</p>
+      <p><b>XAI:</b> نعرف ليه النظام شاف كده (نور ضعيف؟ وشه مش واضح؟).</p>
+      <p><b>المسؤولية:</b> مين دوره إيه؟ الشركة اللي صنعت النظام، والمدرسة اللي شغّلته، والموظف اللي اعتمد على النتيجة.</p>
+      <p><b>المساءلة:</b> مين اللي بيتحاسب على الطالب اللي اتظلم؟</p>
+      <p><b>الشفافية:</b> هل الطالب وأهله عارفين إن الكاميرا بتسجّل حضورهم وإزاي بتشتغل؟</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> رابعًا: المبادئ الأربعة الأساسية</h3>
+    <div class="srcline">📕 من الكتاب — ص ٢٧ (جدول المبادئ)</div>
+    <p>الكتاب بيقول إنه بيركز على <b>أربعة مبادئ مهمة</b> من بين مبادئ أخرى. ركّز في تعريف كل واحد بالحرف:</p>
+    <div class="eras">
+      <div class="era" style="--ac:var(--u1)">
+        <div class="when">العدالة</div>
+        <div class="what"><b>عدم التمييز ظلمًا ضد أي شخص أو مجموعة بعينها</b></div>
+      </div>
+      <div class="era" style="--ac:var(--u2)">
+        <div class="when">الشفافية</div>
+        <div class="what"><b>إتاحة معلومات واضحة ومناسبة عن النظام واستخدامه وعملية اتخاذ القرار وحدوده</b></div>
+      </div>
+      <div class="era" style="--ac:var(--u3)">
+        <div class="when">حماية الخصوصية</div>
+        <div class="what"><b>التعامل مع المعلومات الشخصية بشكل مناسب وحماية الخصوصية</b></div>
+      </div>
+      <div class="era" style="--ac:var(--u4)">
+        <div class="when">المساءلة</div>
+        <div class="what"><b>تحديد الجهات المسؤولة عن النظام وقراراته وآثاره، وإمكان محاسبتها وفق أدوارها</b></div>
+      </div>
+    </div>
+    <p style="margin-top:12px"><b>الفكرة الرئيسة في الدرس:</b> لو بيانات التدريب متحيزة، النظام بيكرر التحيز في أحكامه. واستخدام الذكاء الاصطناعي بمسؤولية معناه: <b>تتحقق من التحيز</b>، و<b>تقدر تشرح القرارات</b>، و<b>تعرف مين المسؤول</b>.</p>
+  </div>
+
+  <div class="card" style="border-color:rgba(251,113,133,.45)">
+    <h3><span class="dot">⚠</span> فخاخ الامتحان والأخطاء الشائعة</h3>
+    <ol class="simple">
+      <li><b>خلط المساءلة بـ XAI</b> — أشهر فخ في الدرس. XAI = شرح <b>سبب</b> القرار. المساءلة = تحديد <b>مين</b> يُحاسَب.</li>
+      <li><b>«لو النتيجة صحيحة مفيش مشكلة إن القرار غير واضح»</b> — غلط. عدم الوضوح بيمنع تقييم النتيجة واكتشاف التحيز. (سؤال من الكتاب).</li>
+      <li><b>«المسؤول عن الحكم الخاطئ محدد بوضوح دايمًا»</b> — غلط. توزيع المسؤولية بيختلف حسب النظام والاستخدام والقواعد.</li>
+      <li><b>«التحيز بيجي من البيانات بس»</b> — غلط. كمان من التصميم، وطريقة الاستخدام، والسياق.</li>
+      <li><b>«بطء سرعة الحاسوب سبب للتحيز»</b> — غلط، ده فخ حرفي في أسئلة الكتاب.</li>
+      <li><b>«إنشاء أعمال إبداعية قضية خصوصية»</b> — مش من قضايا الخصوصية في الدرس. قضايا الخصوصية: المراقبة بالتعرف على الوجه، والجمع الجماعي للبيانات.</li>
+      <li><b>«مفيش توزيع ثابت للمسؤولية»</b> — دي معلومة صح بيعكسها كتير من الطلبة. الكتاب بيقولها صريح.</li>
+    </ol>
+  </div>
+
+  <div class="lab" style="--ac:var(--u4)">
+    <span class="simtag">🧪 محاكاة مبسطة — بيانات وهمية</span>
+    <h3>معمل ٤: شوف التحيز بيتولد إزاي، وطابق المبادئ</h3>
+
+    <h4 style="margin:16px 0 4px;font-family:Cairo">أ) محاكي بيانات التدريب غير المتوازنة</h4>
+    <p>نظام وهمي بيتعرّف على الوجوه. حرّك الشريط وشوف دقته بتتغير لكل مجموعة. <b>الأرقام دي محاكاة مبسطة</b>، الهدف منها الفكرة مش القياس الحقيقي.</p>
+    <div class="sim">
+      <label for="biasShare" style="font-weight:700;font-size:15px">نسبة صور المجموعة (أ) في بيانات التدريب: <span class="mono" style="color:var(--u1)" id="biasShareVal">٩٠٪</span></label>
+      <input type="range" id="biasShare" min="10" max="90" step="5" value="90">
+      <div class="bars">
+        <div class="bl"><span>المجموعة أ</span><div class="bar2"><i id="barA"></i></div><span class="mono" id="accA">٠٪</span></div>
+        <div class="bl"><span>المجموعة ب</span><div class="bar2"><i id="barB" class="b2"></i></div><span class="mono" id="accB">٠٪</span></div>
+      </div>
+      <div class="kv"><span>الفجوة بين المجموعتين</span><b id="accGap">٠ نقطة</b></div>
+      <p class="simnote" id="biasMsg">لما مجموعة تبقى ممثلة أكتر في البيانات، النظام بيبقى أدق معاها وأضعف مع التانية. ده مش «كره»، ده انعكاس للبيانات.</p>
+      <div class="rowflex" style="margin-top:8px">
+        <button class="btn small" id="biasBalance" type="button">وازن البيانات (٥٠٪)</button>
+      </div>
+    </div>
+
+    <h4 style="margin:24px 0 4px;font-family:Cairo">ب) كل تعريف يخص أي مبدأ؟</h4>
+    <div class="sortrow" id="prinRows"></div>
+    <div class="feedback" id="prinFb"></div>
+  </div>
+
+  <div class="card" style="border-color:rgba(163,230,53,.45)">
+    <h3><span class="dot">✓</span> خلاصة سريعة للمراجعة</h3>
+    <ul class="plain">
+      <li><b>التحيز الخوارزمي</b> ممكن يجي من: البيانات، أو التصميم، أو طريقة الاستخدام، أو السياق البشري والاجتماعي.</li>
+      <li><b>بيانات التدريب</b> لما تبقى غير ممثلة أو متحيزة ← مخرجات غير عادلة.</li>
+      <li><b>الخصوصية</b> = التحكم في البيانات الشخصية اللي بتتشارك. قضاياها: المراقبة بالتعرف على الوجه، والجمع الجماعي للبيانات.</li>
+      <li><b>XAI</b> = يفهمنا <b>ليه</b> القرار. <b>المساءلة</b> = <b>مين</b> يتحاسب.</li>
+      <li><b>المسؤولية</b> = أدوار المطوّر والمشغّل والمستخدم، ومفيش توزيع واحد لكل السياقات.</li>
+      <li>المبادئ الأربعة: <b>العدالة</b>، <b>الشفافية</b>، <b>حماية الخصوصية</b>، <b>المساءلة</b>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">🔗</span> مصادر هذا الدرس</h3>
+    <ul class="srclist">
+      <li><b>كتاب الوزارة:</b> الدرس ١-٤، صفحة ٢٤ – ٣٠. تعريفات التحيز وXAI والمسؤولية والمساءلة والشفافية، وجدول المبادئ الأربعة — كلها من الكتاب.</li>
+      <li>تشبيه قواعد المرور والمثال المدرسي: <b>شرح إضافي مني</b>.</li>
+      <li><b>اختلاف بسيط في اسم الدرس</b> جوه الكتاب نفسه: صفحة المحتويات بتكتب «القضايا الأخلاقية <b>للـ</b>ذكاء الاصطناعي»، ورأس كل صفحة من الدرس بيكتب «القضايا الأخلاقية <b>المتعلقة بالـ</b>ذكاء الاصطناعي». الاتنين للدرس نفسه — خد اسم كتابك.</li>
+    </ul>
+  </div>
+
+  <div class="rowflex" style="margin-top:16px">
+    <button class="btn lessonDone" data-lesson="4" type="button">خلصت الدرس ده ✓</button>
+    <a class="btn ghost" href="#qbank" style="text-decoration:none;display:inline-flex;align-items:center">روح لبنك الأسئلة ←</a>
+  </div>
+</section>
+
+<section class="lesson qbank" id="qbank">
+  <div class="lesson-head" style="--ac:var(--u1)">
+    <div class="tag">QUESTION BANK • ٨٠ سؤال</div>
+    <h2>بنك الأسئلة</h2>
+    <p>٨٠ سؤال على الوحدة كلها: <b>٤٠ اختيار من متعدد</b> و<b>٤٠ مقالي</b> — النص بالنص. الاختيار بيتصحح فورًا ويشرحلك ليه الصح صح وليه الباقي غلط. والمقالي إنت بتكتبه وبعدها النظام يصححه <b>نقطة نقطة</b>، والإجابة النموذجية مش بتظهر غير بعد التصحيح.</p>
+    <p style="margin-top:8px;color:var(--muted);font-size:15px">تقدر تعيد أي سؤال لحد ما توصل للدرجة الكاملة. كل إجابة بتتحفظ على جهازك.</p>
+  </div>
+
+  <div class="qtop">
+    <div class="stat"><div class="n" id="stTotal">٠</div><div class="l">إجمالي الأسئلة</div></div>
+    <div class="stat"><div class="n" id="stMcq">٠</div><div class="l">اختيار اتجاوب صح</div></div>
+    <div class="stat"><div class="n" id="stEssay">٠</div><div class="l">مقالي وصلك ١٠٠٪</div></div>
+    <div class="stat"><div class="n" id="stWrong">٠</div><div class="l">محتاج مراجعة</div></div>
+  </div>
+
+  <div class="fgroup">
+    <div class="flabel">الدرس</div>
+    <div class="filters" id="fLesson">
+      <button class="chipbtn sel" data-f="all" type="button">كل الدروس</button>
+      <button class="chipbtn" data-f="1" type="button">١-١ تطور تكنولوجيا المعلومات</button>
+      <button class="chipbtn" data-f="2" type="button">١-٢ كيف يعمل الذكاء الاصطناعي</button>
+      <button class="chipbtn" data-f="3" type="button">١-٣ الحياة والصناعة</button>
+      <button class="chipbtn" data-f="4" type="button">١-٤ القضايا الأخلاقية</button>
+    </div>
+  </div>
+
+  <div class="fgroup">
+    <div class="flabel">النوع</div>
+    <div class="filters" id="fType">
+      <button class="chipbtn sel" data-f="all" type="button">النوعين</button>
+      <button class="chipbtn" data-f="mcq" type="button">اختيار من متعدد</button>
+      <button class="chipbtn" data-f="essay" type="button">مقالي</button>
+    </div>
+  </div>
+
+  <div class="fgroup">
+    <div class="flabel">المستوى</div>
+    <div class="filters" id="fLevel">
+      <button class="chipbtn sel" data-f="all" type="button">كل المستويات</button>
+      <button class="chipbtn" data-f="1" type="button">فهم</button>
+      <button class="chipbtn" data-f="2" type="button">تطبيق</button>
+      <button class="chipbtn" data-f="3" type="button">امتحان</button>
+      <button class="chipbtn" data-f="4" type="button">فخ</button>
+    </div>
+  </div>
+
+  <div class="fgroup">
+    <div class="flabel">المصدر</div>
+    <div class="filters" id="fSrc">
+      <button class="chipbtn sel" data-f="all" type="button">الكل</button>
+      <button class="chipbtn" data-f="book" type="button">من كتاب الوزارة</button>
+      <button class="chipbtn" data-f="prop" type="button">مقترح على نمط الكتاب</button>
+    </div>
+  </div>
+
+  <div class="searchrow">
+    <input type="text" id="qSearch" placeholder="ابحث بكلمة… مثال: قانون مور، تحيز، سحابة" aria-label="بحث في الأسئلة">
+    <button class="btn ghost" id="btnRandom" type="button">🎲 جولة عشوائية (١٠ أسئلة)</button>
+    <button class="btn ghost" id="btnWrong" type="button">🔁 اللي غلطت فيهم</button>
+    <button class="btn ghost" id="btnClearFilters" type="button">مسح الفلاتر</button>
+  </div>
+
+  <p class="hintline" id="showing" style="color:var(--muted);font-size:14.5px;margin:6px 0">…</p>
+  <div class="qlist" id="qlist"></div>
+  <div class="empty" id="qempty" style="display:none">مفيش أسئلة مطابقة للفلتر ده. جرّب تمسح الفلاتر.</div>
+</section>
+
+<section class="lesson" id="summary">
+  <div class="lesson-head" style="--ac:var(--u3)">
+    <div class="tag">UNIT SUMMARY</div>
+    <h2>خلاصة الوحدة في صفحة واحدة</h2>
+    <p>لو عندك امتحان بكرة، اقرا الجزء ده بس. بعدها ارجع للأسئلة.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> الدرس ١-١ — تطور تكنولوجيا المعلومات</h3>
+    <ul class="plain">
+      <li>IT = أدوات جمع وحفظ وإرسال المعلومات.</li>
+      <li>المراحل: <b>حواسيب إلكترونية (٤٠–٦٠، ENIAC، صمامات مفرغة، عسكري وعلمي)</b> ← <b>حواسب شخصية (٧٠–٨٠)</b> ← <b>إنترنت تجاري وويب وبريد (٩٠)</b> ← <b>هواتف ذكية (العقد الأول)</b> ← <b>حوسبة سحابية وبيانات ضخمة وذكاء اصطناعي (العقد الثاني فصاعدًا)</b>.</li>
+      <li>قانون مور: الترانزستورات في الشريحة تتضاعف تقريبًا كل عامين. <b>ملاحظة</b>، مش قانون فيزيائي.</li>
+      <li>عوائق التصغير: تيارات التسرب، النفق الكمومي. الحلول: أنوية متعددة، معالجة متوازية، تصميمات متخصصة.</li>
+      <li>٥ تغيرات اجتماعية: SNS، تجارة إلكترونية، عمل عن بعد، تعلم عبر الإنترنت، دفع غير نقدي.</li>
+      <li>٣ تقنيات ناشئة: قيادة ذاتية (مع حوسبة طرفية)، AR/VR، حوسبة كمومية (كيوبت + تراكب، مش بديل عام).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> الدرس ١-٢ — كيف يعمل الذكاء الاصطناعي</h3>
+    <ul class="plain">
+      <li>AI: مجال أنظمة بتعمل مهام ذكية (تعلم، تنبؤ، تعرف، توليد، دعم قرار).</li>
+      <li>ML: فرع منه، بيتعلم أنماط من البيانات بدل برمجة كل قاعدة صراحة.</li>
+      <li>DL: أسلوب من ML، بشبكات عصبية متعددة الطبقات.</li>
+      <li>GenAI: بينشئ محتوى جديد من الأنماط المتعلمة، وأغلب أنظمته على DL.</li>
+      <li>الترتيب AI ← ML ← DL ← GenAI، علاقة تعليمية مبسطة مش احتواء صارم. ومعظم الأنظمة ضيقة النطاق.</li>
+      <li>الهلوسة: ناتج يبدو مقنع لكنه غير صحيح أو غير مدعوم. الحل: تحقق من المصدر.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> الدرس ١-٣ — الحياة اليومية والصناعة</h3>
+    <ul class="plain">
+      <li>خدمات: نظام توصية، مساعد صوتي، ترجمة آلية، تعرف على الوجه.</li>
+      <li>قطاعات: رعاية صحية (تشخيص بالصور)، زراعة (حصاد وآفات)، تصنيع (جودة وصيانة تنبؤية)، لوجستية (مسارات).</li>
+      <li>يبرع: الأنماط، التعرف، التنبؤ الاحتمالي.</li>
+      <li>حذر: أخلاق وتمييز، خصوصية، قرارات عالية الأثر، جودة البيانات، هلوسة، حقوق مؤلف، صندوق أسود.</li>
+      <li>الحكم البشري ضروري، وكل ما القرار أثره أعلى كل ما الإشراف أوجب.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">●</span> الدرس ١-٤ — القضايا الأخلاقية</h3>
+    <ul class="plain">
+      <li>التحيز من: البيانات، التصميم، الاستخدام، السياق.</li>
+      <li>الخصوصية = التحكم في البيانات الشخصية. قضاياها: مراقبة بالتعرف على الوجه، جمع جماعي للبيانات.</li>
+      <li>XAI يفسّر <b>ليه</b>. المساءلة تحدد <b>مين</b>. المسؤولية أدوار متغيرة حسب السياق. الشفافية معلومات واضحة عن النظام وحدوده.</li>
+      <li>المبادئ الأربعة: العدالة، الشفافية، حماية الخصوصية، المساءلة.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="lesson" id="sources">
+  <div class="lesson-head" style="--ac:var(--u2)">
+    <div class="tag">SOURCES &amp; ACCURACY</div>
+    <h2>المصادر وتنبيهات الدقة</h2>
+    <p>منين جت المعلومات دي، وإيه اللي مختلف عليه بين المصادر.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">📕</span> المصدر الأساسي: كتاب الوزارة نفسه</h3>
+    <p>الوحدة الأولى اتقرأت من <b>ملف كتاب الوزارة الرسمي</b> (PDF، ٩٥ صفحة) المنشور على بوابة البكالوريا المصرية:</p>
+    <ul class="srclist">
+      <li>«البرمجة والذكاء الاصطناعي — الصف الثاني بكالوريا — الجزء الأول — الترم الأول، الفصول ١ إلى ٤»، إصدار وزارة التربية والتعليم والتعليم الفني، © ٢٠٢٦.
+        <div class="mono">https://egyptianbaccalaureate.blob.core.windows.net/egyptianbaccalaureate/Programming-ArtificialIntelligence-Ar-EB-part1.pdf</div></li>
+    </ul>
+    <p style="margin-top:10px">صفحة المحتويات في الكتاب نفسه بتنص على:</p>
+    <div class="eras">
+      <div class="era" style="--ac:var(--u1)"><div class="when">الوحدة ١</div><div class="what"><b>تكنولوجيا المعلومات والمجتمع — ص ٤</b></div></div>
+      <div class="era" style="--ac:var(--u1)"><div class="when">١-١</div><div class="what"><b>تطور تكنولوجيا المعلومات والتحول الاجتماعي — ص ٤</b></div></div>
+      <div class="era" style="--ac:var(--u2)"><div class="when">١-٢</div><div class="what"><b>كيف يعمل الذكاء الاصطناعي — ص ١٢</b></div></div>
+      <div class="era" style="--ac:var(--u3)"><div class="when">١-٣</div><div class="what"><b>الذكاء الاصطناعي في الحياة اليومية والصناعة — ص ١٨</b></div></div>
+      <div class="era" style="--ac:var(--u4)"><div class="when">١-٤</div><div class="what"><b>القضايا الأخلاقية للذكاء الاصطناعي — ص ٢٤</b></div></div>
+    </div>
+    <p style="margin-top:10px">والوحدة بتخلص عند ص ٣٠، وبعدها الوحدة التانية «الأمن السيبراني» من ص ٣١.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">⚠</span> اللي مختلف عليه أو غير مؤكد</h3>
+    <ol class="simple">
+      <li><b>اسم الدرس ١-٤:</b> صفحة المحتويات في الكتاب بتكتب «القضايا الأخلاقية <b>للـ</b>ذكاء الاصطناعي»، ورأس كل صفحة من الدرس بيكتب «القضايا الأخلاقية <b>المتعلقة بالـ</b>ذكاء الاصطناعي». الاتنين في نفس الكتاب. كتبت هنا الصيغة الأطول لأنها المتكررة في صفحات الدرس، وذكرت الاختلاف في مصادر الدرس.</li>
+      <li><b>عنوان الدرس ١-١:</b> الكتاب بيقول «تطور تكنولوجيا المعلومات <b>والتحول الاجتماعي</b>». بعض المواقع التعليمية بتختصره لـ«تطور تكنولوجيا المعلومات». الصيغة الكاملة هي اللي في الكتاب.</li>
+      <li><b>عنوان الدرس ١-٣:</b> الكتاب: «الذكاء الاصطناعي في <b>الحياة اليومية</b> والصناعة». بعض المواقع بتكتب «في الحياة والصناعة» أو «في الحياة اليومية والصناعة». المعنى واحد.</li>
+      <li><b>رقم صفحة بداية الدرس ١-١:</b> الكتاب (الفهرس + رقم الصفحة المطبوع) بيقول <b>٤</b>. بعض المواقع بتقول <b>٣</b> لأنها بتعدّ صفحات ملف الـPDF مش أرقام صفحات الكتاب. اعتمدت رقم الكتاب: ٤.</li>
+      <li><b>النماذج الاسترشادية:</b> مفيش نموذج استرشادي رسمي منشور للوحدة دي عثرت عليه. الأسئلة اللي مكتوب عليها «من كتاب الوزارة» مبنية على <b>أسئلة الكتاب نفسه</b> (تدريبات، أمثلة محلولة، أسئلة على نمط الامتحان) — منقولة بالمعنى أو على نمطها. أما «مقترح على نمط الكتاب» فهي أسئلة من عندي على نفس الأنماط والفخاخ. مفيش هنا ادعاء بوجود نموذج رسمي.</li>
+      <li><b>الكتاب بيتحدّث:</b> ده إصدار ٢٠٢٦/٢٠٢٧. لو الوزارة عدّلت أي درس، اتبع نسختك المطبوعة.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3><span class="dot">🔗</span> مصادر مساعدة اتراجع فيها</h3>
+    <ul class="srclist">
+      <li>فهرس المنهج الكامل (١٤ بندًا في ٤ وحدات) على elbakalorya.com — استخدمته للمقارنة بأرقام صفحات الكتاب، وطلع متفق في ١-٢ و١-٣ و١-٤ ومختلف في صفحة ١-١.
+        <div class="mono">https://elbakalorya.com/programming-artificialintelligence-ar-eb-part1/</div></li>
+      <li>صفحة المنهج على talepmoaser.com وshbabbek.com — للمقارنة في صياغة عناوين الدروس.</li>
+    </ul>
+    <p style="margin-top:8px">في كل مرة اختلفت المصادر، الكتاب هو المرجع، والاختلاف مذكور فوق مش مخفي.</p>
+  </div>
+</section>
+
+<footer class="spacefoot">
+  <p><b>مساحة الوحدة الأولى — البرمجة والذكاء الاصطناعي، الصف الثاني بكالوريا.</b></p>
+  <p>الشرح من الكتاب + شرح إضافي مني. المعامل محاكاة مبسطة بأرقام وهمية. التقدم والإجابات بتتحفظ على جهازك في نفس المتصفح.</p>
+  <p style="font-size:14px;color:var(--dim)" id="testedNote">اتفحصت على كروم قبل التسليم: العرض على مقاس هاتف (٣٩٠ بكسل) ومقاس كمبيوتر (١٢٨٠ بكسل) بدون أي تجاوز أفقي، وفتح القائمة وإغلاقها، وكل أزرار «خلصت الدرس»، و٤ معامل (ترتيب وترتيب وصنّف ومحاكاة)، و٨٠ سؤال: اختيار بيتصحح ويشرح، ومقالي بيتصحح نقطة نقطة مع خصم المفاهيم الغلط، وإعادة المحاولة، والفلاتر والبحث والجولة العشوائية ومراجعة الغلط، وحفظ التقدم بعد إعادة تحميل الصفحة، وكل روابط المصادر.</p>
+</footer>
+
+</div>
+<div class="stickyjump" id="stickyTop"><button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ فوق</button></div>
+
+<script>
+var Q=[];
+function M(l,lv,src,q,opts,a,why){Q.push({t:'mcq',l:l,lv:lv,src:src,q:q,opts:opts,a:a,why:why});}
+function E(l,lv,src,q,rubric,keys,model,traps){Q.push({t:'essay',l:l,lv:lv,src:src,q:q,rubric:rubric,keys:keys,model:model,traps:traps||[]});}
+
+/* ================== بيانات الأسئلة — الدرس ١-١ ================== */
+/* M(lesson, level, source, question, options, correctIndex, why)
+   E(lesson, level, source, question, rubric[], keys[][], model, traps[[pattern,why]]) */
+
+/* ---------- اختيار من متعدد ---------- */
+M(1,1,'book','إيه أنسب وصف لتكنولوجيا المعلومات (IT)؟',
+ ['مجال يضم أنظمة حاسوبية تتعلم من البيانات وتتنبأ وتولّد المحتوى',
+  'الأدوات اللي بنجمع بيها المعلومات ونحفظها ونبعتها',
+  'برنامج لتصميم صفحات الويب',
+  'منصة تواصل اجتماعي لنشر الصور'],
+ 1,
+ 'التاني هو التعريف الصح: جمع وحفظ وإرسال. الأول ده تعريف الذكاء الاصطناعي، والتالت وصف أداة تصميم واحدة، والرابع خدمة واحدة من خدمات الإنترنت.');
+
+M(1,1,'book','في أي مرحلة ظهرت الحواسيب الإلكترونية زي ENIAC؟',
+ ['الأربعينيات – الستينيات','السبعينيات – الثمانينيات','التسعينيات','العقد الأول من الألفية'],
+ 0,
+ 'الصح الأربعينيات–الستينيات، وكانت بتستخدم الصمامات المفرغة وحجمها قد غرفة. السبعينيات–الثمانينيات للحواسب الشخصية، والتسعينيات للإنترنت التجاري، والعقد الأول للهواتف الذكية.');
+
+M(1,2,'book','أي ترتيب ده صحيح زمنيًا؟',
+ ['بداية ظهور الحاسب ← ظهور الهواتف الذكية ← تسويق الإنترنت تجاريًا ← انتشار الحوسبة السحابية',
+  'بداية ظهور الحاسب ← تسويق الإنترنت تجاريًا ← ظهور الهواتف الذكية ← انتشار الحوسبة السحابية',
+  'تسويق الإنترنت تجاريًا ← بداية ظهور الحاسب ← انتشار الحوسبة السحابية ← ظهور الهواتف الذكية',
+  'ظهور الهواتف الذكية ← تسويق الإنترنت تجاريًا ← ظهور الحاسب ← انتشار الحوسبة السحابية'],
+ 1,
+ 'الصح هو التاني. الترتيب: حاسب (٤٠–٦٠) ← إنترنت تجاري (٩٠) ← هواتف ذكية (العقد الأول) ← حوسبة سحابية (العقد الثاني). باقي الاختيارات بتقدّم حاجة على حاجة، وده الفخ الأشهر في الدرس.');
+
+M(1,2,'prop','مدرسة اشترت حواسب شخصية للمدرسين في أواخر الثمانينيات. المرحلة دي تخص أنهي فترة؟',
+ ['الأربعينيات – الستينيات','السبعينيات – الثمانينيات','التسعينيات','من العقد الثاني من الألفية فصاعدًا'],
+ 1,
+ 'الصح السبعينيات–الثمانينيات، لأن دي مرحلة انتشار الحواسب الشخصية وبداية استخدام الأفراد للحاسب. الأربعينيات كانت للمؤسسات والأغراض العسكرية والعلمية.');
+
+M(1,2,'book','قانون مور بيقول إن عدد الترانزستورات في الدائرة المتكاملة…',
+ ['يتضاعف تقريبًا كل عامين','يقل للنص كل عامين','يتضاعف كل شهر','ثابت ومش بيتغير'],
+ 0,
+ 'الصح: يتضاعف تقريبًا كل عامين. الاختيار التاني عكس المعنى، والتالت مبالغة في المدة، والرابع غلط لأن العدد بيزيد مش ثابت.');
+
+M(1,3,'book','أي عبارة عن قانون مور مش صحيحة؟',
+ ['إنه ملاحظة تجريبية عن اتجاه تاريخي','عدد الترانزستورات بيتضاعف تقريبًا كل عامين','إنه قانون فيزيائي ثابت لا يتغير','أسهم في زيادة قدرات الحوسبة'],
+ 2,
+ 'الاختيار التالت هو الغلط، وهو المطلوب. قانون مور ملاحظة واتجاه، مش قانون فيزيائي ثابت زي الجاذبية. باقي العبارات كلها صح.');
+
+M(1,3,'book','تقنية بتضيف عناصر أو معلومات رقمية فوق مشهد من العالم الحقيقي، دي…',
+ ['الواقع الافتراضي (VR)','الواقع المعزز (AR)','الحوسبة الكمومية','القيادة الذاتية'],
+ 1,
+ 'الصح الواقع المعزز. الواقع الافتراضي بيحطك جوّه بيئة كاملة مولدة بالحاسب، والحوسبة الكمومية نهج حسابي، والقيادة الذاتية تقنية قيادة مركبة.');
+
+M(1,3,'book','ليه بتستخدم العربية ذاتية القيادة الحوسبة الطرفية بدل ما تبعت كل حاجة للسحابة؟',
+ ['لتقليل زمن الاستجابة بمعالجة البيانات على المركبة نفسها',
+  'لأن السحابة أغلى في السعر',
+  'لأن الكاميرات مش بتشتغل من غير إنترنت',
+  'لأنها تمنع كل الحوادث تمامًا'],
+ 0,
+ 'الصح الأول: التأخير في معالجة بيانات القيادة ممكن يأثر في السلامة، فالمعالجة بتحصل على المركبة فورًا. التاني مش سبب أمني، والتالت مش دقيق، والرابع مبالغة لأن أي نظام فيه احتمال خطأ.');
+
+M(1,4,'book','أي وصف مش مناسب لتقنية ناشئة؟',
+ ['الواقع الافتراضي تقنية بتحسّن بشكل كبير سرعة معالجة الحاسب',
+  'القيادة الذاتية بتستخدم الذكاء الاصطناعي للمساعدة على قيادة المركبة',
+  'الواقع المعزز بيضيف معلومات رقمية فوق صور من العالم الحقيقي',
+  'الحوسبة الكمومية قد تسرّع حسابات صعبة على الحواسيب التقليدية'],
+ 0,
+ 'الأول هو الغلط، وده فخ حرفي من أسئلة الكتاب. الواقع الافتراضي بيعمل بيئة افتراضية، ومالوش علاقة بسرعة الحاسب. باقي الأوصاف صح.');
+
+M(1,4,'prop','طالب قال: «الحوسبة الكمومية هتسرّع كل أنواع الحسابات وتبقى بديل عام للحواسيب التقليدية». الحكم؟',
+ ['صح تمامًا','خطأ: قد تفيد في فئات محددة من المسائل، وليست بديلًا عامًا','صح، لأن الكيوبت أسرع من البت في كل حالة','خطأ، لأنها لا تعمل إطلاقًا'],
+ 1,
+ 'الصح التاني. الكتاب بيقول إنها نهج مختلف قد يفيد في فئات محددة، وليست بديلًا عامًا. الاختيار الثالث مبالغة، والرابع نفي كامل وده غلط كمان.');
+
+/* ---------- مقالي ---------- */
+E(1,1,'prop','عرّف تكنولوجيا المعلومات بكلماتك، واذكر الخطوات اللي بتعملها الأدوات دي، ومعاها مثال واحد من يومك.',
+ ['تعريف: أدوات أو تقنيات للتعامل مع المعلومات','ذكر جمع المعلومة','ذكر حفظها أو تخزينها','ذكر إرسالها أو نقلها','مثال يومي واضح'],
+ [['ادوات','تقنيات','وسائل','وسايل'],
+  ['جمع','بنجمع','نجمع','تجميع','ناخد المعلومه'],
+  ['حفظ','تخزين','بنحفظ','نخزن','بنحوش'],
+  ['ارسال','نقل','بنبعت','بعتها','نبعتها','نرسل'],
+  ['كاميرا','موبايل','واتساب','سبوره','صوره','صور','رساله','فيديو']],
+ 'تكنولوجيا المعلومات هي الأدوات والتقنيات اللي بنستخدمها علشان نجمع المعلومة ونحفظها ونبعتها. مثال: صورت السبورة بالموبايل، الكاميرا جمعت المعلومة، والموبايل حفظها في الذاكرة، وبعتها لصاحبك على واتساب.',
+ []);
+
+E(1,1,'book','اذكر المراحل الخمس لتطور تكنولوجيا المعلومات بالترتيب، ومع كل مرحلة جهاز أو حدث يميزها.',
+ ['الحواسيب الإلكترونية (الأربعينيات–الستينيات)','الحواسب الشخصية (السبعينيات–الثمانينيات)','الإنترنت التجاري والويب (التسعينيات)','الهواتف الذكية (العقد الأول من الألفية)','الحوسبة السحابية والبيانات الضخمة والذكاء الاصطناعي (العقد الثاني فصاعدًا)'],
+ [['اربعينيات','الحواسيب الالكترونيه','انياك','eniac','صمامات مفرغه'],
+  ['حواسب شخصيه','حاسب شخصي','pcs','سبعينيات','ثمانينيات'],
+  ['انترنت تجاري','تسويق الانترنت','ويب','بريد الكتروني','تسعينيات'],
+  ['هواتف ذكيه','هاتف ذكي','ايفون','العقد الاول'],
+  ['سحابيه','بيانات ضخمه','العقد الثاني','ذكاء اصطناعي']],
+ 'المراحل بالترتيب: (١) الأربعينيات–الستينيات: الحواسيب الإلكترونية زي ENIAC بالصمامات المفرغة، واستخدام عسكري وعلمي. (٢) السبعينيات–الثمانينيات: انتشار الحواسب الشخصية. (٣) التسعينيات: إتاحة الإنترنت للاستخدام التجاري وظهور الويب والبريد الإلكتروني. (٤) العقد الأول من الألفية: الهواتف الذكية وانتشار الإنترنت عبر المحمول. (٥) من العقد الثاني فصاعدًا: الحوسبة السحابية وتحليل البيانات الضخمة والذكاء الاصطناعي.',
+ [['قانون فيزيائي ثابت','قانون مور ثابت']]);
+
+E(1,2,'prop','شركة صغيرة بقت موظفيها يشتغلوا من البيت، وبتقبض من العملاء بمحفظة على الموبايل، وبتعلّم عملاءها أونلاين. حدد التغيرات الاجتماعية اللي بتستخدمها الشركة، واشرح كل واحد.',
+ ['العمل عن بعد + شرحه','الدفع غير النقدي + شرحه','التعلم عبر الإنترنت + شرحه','الربط إن دي تغيرات اجتماعية مش مجرد أجهزة'],
+ [['عمل عن بعد','عن بعد','من البيت','remote'],
+  ['دفع غير نقدي','cashless','محفظه','بطاقه','qr','موبايل باي'],
+  ['تعلم عبر الانترنت','اونلاين','online','تعلم عن بعد','دروس اونلاين'],
+  ['تغيرات اجتماعيه','مش مجرد اجهزه','طرق حياه','تحول اجتماعي','تغير في حياه']],
+ 'الشركة بتستخدم تلات تغيرات: العمل عن بعد، لأن الموظفين بيؤدوا مهامهم من البيت عبر الإنترنت. الدفع غير النقدي، لأن التحصيل بقى بمحفظة على الموبايل بدل النقد. التعلم عبر الإنترنت، لأن الدروس بتتقدم أونلاين. وكل دي تغيرات في طريقة حياة الناس وعملهم، مش مجرد أجهزة جديدة.',
+ []);
+
+E(1,2,'book','اشرح قانون مور، واذكر تحديين بيواجهوا استمرار تصغير مكونات الدوائر، وحلين بيعتمد عليهم تحسين الأداء بدل التصغير.',
+ ['تعريف قانون مور: تضاعف عدد الترانزستورات تقريبًا كل عامين','ذكر تحدٍّ: تيارات التسرب','ذكر تحدٍّ: تأثيرات كمومية مثل النفق الكمومي','حل: تعدد الأنوية أو المعالجة المتوازية أو تصميمات متخصصة'],
+ [['تضاعف','يتضاعف','الضعف','كل عامين'],
+  ['تسرب','تيارات التسرب'],
+  ['نفق كمومي','تاثيرات كموميه','كموميه'],
+  ['انويه','متوازيه','تصميمات متخصصه','معالجه متوازيه']],
+ 'قانون مور ملاحظة بتقول إن عدد الترانزستورات في الدائرة المتكاملة بيتضاعف تقريبًا كل عامين، وأسهم في زيادة قدرات الحوسبة. لكن التصغير بيواجه تحديات هندسية وفيزيائية: تيارات التسرب، وتأثيرات كمومية زي النفق الكمومي. علشان كده تحسين الأداء بقى يعتمد كمان على تعدد الأنوية، والمعالجة المتوازية، والتصميمات المتخصصة. وهو ملاحظة واتجاه، مش قانون فيزيائي ثابت.',
+ []);
+
+E(1,2,'prop','فرّق بين الواقع المعزز والواقع الافتراضي، واذكر مثالًا من حياتك على كل واحد.',
+ ['AR يضيف عناصر رقمية فوق العالم الحقيقي','VR يضع المستخدم داخل بيئة افتراضية مولدة بالحاسب','مثال صحيح على AR','مثال صحيح على VR'],
+ [['يضيف','فوق','العالم الحقيقي','معلومات رقميه'],
+  ['بيئه افتراضيه','داخل بيئه','بيئه مولده','بيئه كامله','جوّه عالم'],
+  ['فلتر','كاميرا','ارنب','مكياج','شاشه الموبايل','pokemon'],
+  ['نظاره','نظارة','عالم تاني','مدينه','لعبه','غرفه']],
+ 'الواقع المعزز بيضيف عناصر أو معلومات رقمية فوق مشهد من العالم الحقيقي، زي فلتر الكاميرا اللي بيحط ودان أرنب على وشك وإنت في أوضتك. الواقع الافتراضي بيحطك جوّه بيئة افتراضية كاملة مولدة بالحاسب، زي ما تلبس نظارة وتلاقي نفسك ماشي في مدينة مش موجودة.',
+ []);
+
+E(1,3,'book','لماذا لا تُعد الحوسبة الكمومية بديلًا عامًا للحواسيب التقليدية؟ اشرح مبدأ الكيوبت في إجابتك.',
+ ['الحوسبة الكمومية نهج مختلف يستخدم خصائص ميكانيكا الكم','البت التقليدي يحمل حالة واحدة والكيوبت يستخدم التراكب الكمومي','قد توفر تفوقًا في فئات محددة من المسائل','لا تسرّع جميع أنواع الحسابات'],
+ [['ميكانيكا الكم','خصائص الكم','نهج مختلف'],
+  ['كيوبت','qubit','تراكب','حاله واحده'],
+  ['فئات محدده','مسائل محدده','بعض المسائل','فئات معينه'],
+  ['لا تسرع','مش بديل عام','ليس بديلا','ليست بديلا','جميع انواع','كل انواع']],
+ 'الحوسبة الكمومية نهج حوسبي بيستخدم خصائص ميكانيكا الكم لمعالجة المعلومات. البت التقليدي بيحمل حالة واحدة، أما الكيوبت فيستخدم مبدأ التراكب الكمومي. وقد توفر تفوقًا في فئات محددة من المسائل، لكنها لا تسرّع جميع أنواع الحسابات، فمش بديل عام لكل الحواسيب التقليدية.',
+ [['الكمومية اسرع في كل حاجه','الكموميه تحل كل المشاكل']]);
+
+E(1,3,'book','في القيادة الذاتية، لماذا تُعالَج بعض البيانات على المركبة نفسها بالحوسبة الطرفية بدلًا من إرسالها إلى السحابة؟ اشرح واذكر أثر التأخير.',
+ ['المركبة تستخدم كاميرات ومستشعرات لإدراك محيطها','المعالجة تحدث على الجهاز نفسه فورًا (حوسبة طرفية)','التأخير في معالجة بيانات القيادة قد يؤثر في السلامة','النتيجة: تقليل زمن الاستجابة واتخاذ القرار في وقته'],
+ [['كاميرات','مستشعرات','تدرك'],
+  ['علي المركبه','الجهاز نفسه','محليا','علي السياره','علي العربيه'],
+  ['تاخير','السلامه','خطر','حادثه'],
+  ['زمن الاستجابه','فورا','وقت اقل','تقليل الوقت']],
+ 'المركبة فيها كاميرات ومستشعرات بترصد الطريق، والنظام بيعالج البيانات دي لاتخاذ قرار القيادة. لأن التأخير في معالجة بيانات القيادة ممكن يأثر في السلامة، بعض البيانات بتتعالج على المركبة نفسها بالحوسبة الطرفية بدل ما تتبعت للسحابة وتستنى الرد. النتيجة إن زمن الاستجابة يقل والقرار يتاخد في وقته.',
+ []);
+
+E(1,3,'book','حلّل كيف غيّر انتشار الحوسبة السحابية طريقة استخدام تكنولوجيا المعلومات. أشر في إجابتك إلى البيانات الضخمة والذكاء الاصطناعي وتكنولوجيا المعلومات كخدمة.',
+ ['الحوسبة السحابية: تقديم موارد تكنولوجيا المعلومات كخدمة عبر الإنترنت','المستخدم بياخد قدرة حسابية وتخزين من غير ما يمتلك الأجهزة','تحليل البيانات الضخمة بقى ممكن','الذكاء الاصطناعي انتشر لأن تدريب النماذج محتاج قدرة كبيرة'],
+ [['كخدمه','خدمات عبر الانترنت','it كخدمه','موارد تكنولوجيا المعلومات'],
+  ['من غير ما تمتلك','دون امتلاك','موارد','تخزين','قدره حسابيه'],
+  ['بيانات ضخمه','تحليل البيانات'],
+  ['ذكاء اصطناعي','تدريب النماذج','نماذج']],
+ 'الحوسبة السحابية معناها إن موارد تكنولوجيا المعلومات بقت بتتقدم كخدمة عبر الإنترنت، فالمستخدم أو الشركة بياخدوا قدرة حسابية وتخزين من غير ما يمتلكوا الأجهزة. وده اللي خلّى تحليل البيانات الضخمة ممكن، وسهّل استخدام الذكاء الاصطناعي لأن تدريب النماذج محتاج قدرة كبيرة. فالتقنية بقت خدمة بتستخدمها على قد حاجتك، مش جهاز بتشتريه.',
+ []);
+
+E(1,4,'prop','طالب كتب: «قانون مور قانون فيزيائي ثابت، والحوسبة الكمومية هتسرّع كل الحسابات، والواقع الافتراضي بيحسّن سرعة معالجة الحاسب». صحّح العبارة نقطة نقطة.',
+ ['قانون مور ملاحظة أو اتجاه تاريخي وليس قانونًا فيزيائيًا ثابتًا','الحوسبة الكمومية لا تسرّع كل الحسابات وتفيد في فئات محددة','الواقع الافتراضي بيئة افتراضية وليس تحسينًا لسرعة الحاسب'],
+ [['ملاحظه','اتجاه تاريخي','ليس قانون فيزيائي','مش قانون فيزيائي'],
+  ['فئات محدده','لا تسرع جميع','بعض المسائل','مش كل الحسابات','فئات معينه'],
+  ['بيئه افتراضيه','مش سرعه','ليس سرعه','مالوش علاقه بسرعه','لا يسرع الحاسب']],
+ 'التصحيح: (١) قانون مور ملاحظة تجريبية عن اتجاه تاريخي، مش قانون فيزيائي ثابت. (٢) الحوسبة الكمومية قد تفيد في فئات محددة من المسائل، لكنها لا تسرّع جميع أنواع الحسابات. (٣) الواقع الافتراضي بيحط المستخدم جوّه بيئة افتراضية، ومالوش علاقة بتحسين سرعة معالجة الحاسب.',
+ []);
+
+E(1,4,'prop','طالب كتب: «التجارة الإلكترونية هي الشراء من المتاجر الفعلية بالنقد، والإنترنت التجاري ظهر بعد الهواتف الذكية». صحّح العبارة، واذكر الفرق بين التجارة الإلكترونية والدفع غير النقدي.',
+ ['التجارة الإلكترونية بيع وشراء عبر الإنترنت','الإنترنت التجاري (التسعينيات) ظهر قبل الهواتف الذكية (العقد الأول من الألفية)','الدفع غير النقدي وسيلة دفع بغير النقد','التجارة الإلكترونية شكل من أشكال البيع، والدفع غير النقدي طريقة سداد'],
+ [['عبر الانترنت','علي الانترنت','اونلاين'],
+  ['قبل الهواتف','التسعينيات قبل','قبل ظهور الهواتف','قبل العقد الاول'],
+  ['وسيله دفع','طرق دفع','بطاقه','محفظه','qr','بغير النقد'],
+  ['شكل من اشكال البيع','طريقه سداد','وسيله دفع','بيع وشراء']],
+ 'التصحيح: التجارة الإلكترونية هي بيع السلع والخدمات وشرائها عبر الإنترنت، مش الشراء من متاجر فعلية بالنقد. والإنترنت التجاري ظهر في التسعينيات، أي قبل الهواتف الذكية اللي ظهرت في العقد الأول من الألفية. والفرق إن التجارة الإلكترونية شكل من أشكال البيع، أما الدفع غير النقدي فهو طريقة سداد بغير النقد، زي البطاقات والمحافظ ورموز QR.',
+ []);
+
+/* ================== بيانات الأسئلة — الدرس ١-٢ ================== */
+
+/* ---------- اختيار من متعدد ---------- */
+M(2,1,'book','إيه أنسب تعريف للذكاء الاصطناعي (AI)؟',
+ ['مجال يضم أنظمة حاسوبية تستطيع تنفيذ مهام مثل التعلم من البيانات والتنبؤ والتعرف وتوليد المحتوى',
+  'برنامج واحد بيعرف يعمل كل حاجة',
+  'أسلوب في التعلم الآلي بيعتمد على شبكات عصبية متعددة الطبقات',
+  'طريقة لتشفير البيانات وقت الإرسال'],
+ 0,
+ 'الصح الأول، وهو تعريف الكتاب. التاني غلط لأن معظم الأنظمة ضيقة النطاق، والتالت ده تعريف التعلم العميق مش الذكاء الاصطناعي كله، والرابع موضوع تاني خالص.');
+
+M(2,1,'book','التعلم الآلي (ML) إيه بالظبط؟',
+ ['مجال مستقل تمامًا عن الذكاء الاصطناعي','فرع من الذكاء الاصطناعي بتتعلم فيه النماذج أنماطًا من البيانات بدل برمجة كل قاعدة صراحة','أداة لتوليد الصور والنصوص فقط','نوع من الشبكات الاجتماعية'],
+ 1,
+ 'الصح التاني. التعلم الآلي فرع من الذكاء الاصطناعي، وفكرته إن النموذج يستنتج الأنماط من الأمثلة بدل ما تبرمج كل قاعدة بإيدك. الأول غلط لأنه مش مستقل، والتالت ده وصف التوليدي، والرابع ملوش علاقة.');
+
+M(2,2,'book','أي ترتيب بيوصف العلاقة من الأوسع للأضيق؟',
+ ['الذكاء الاصطناعي التوليدي ← التعلم العميق ← التعلم الآلي ← الذكاء الاصطناعي',
+  'الذكاء الاصطناعي ← التعلم الآلي ← التعلم العميق ← الذكاء الاصطناعي التوليدي',
+  'التعلم الآلي ← الذكاء الاصطناعي ← التعلم العميق ← الذكاء الاصطناعي التوليدي',
+  'الذكاء الاصطناعي ← التعلم العميق ← التعلم الآلي ← الذكاء الاصطناعي التوليدي'],
+ 1,
+ 'الصح التاني. التعلم الآلي فرع من الذكاء الاصطناعي، والتعلم العميق أسلوب ضمن التعلم الآلي، وأغلب أنظمة التوليدي الحديثة بتعتمد على التعلم العميق. باقي الاختيارات بتعكس الترتيب أو بتحط العميق قبل الآلي.');
+
+M(2,2,'book','أي مثال ده مثال على التعلم الآلي؟',
+ ['تصنيف رسائل البريد المزعجة تلقائيًا','كتابة صفحة HTML بخط اليد','توصيل كابل شبكة','ضغط ملف صورة'],
+ 0,
+ 'الصح الأول، وهو مثال الكتاب. تصنيف الرسائل بيتعلم من أمثلة كتير مزعجة وسليمة. باقي الاختيارات شغل يدوي أو عمليات نظام مش تعلّم من بيانات.');
+
+M(2,2,'book','أداة بتاخد وصفًا نصيًا وتطلّع منه صورة جديدة. دي تخص أنهي فئة؟',
+ ['التعلم الآلي التقليدي فقط','الذكاء الاصطناعي التوليدي','قاعدة بيانات','بروتوكول اتصال'],
+ 1,
+ 'الصح التاني. توليد محتوى جديد من أنماط اتعلمها = ذكاء اصطناعي توليدي. الأول مش دقيق لأن التوليد الحديث بيعتمد على التعلم العميق، والتالت والرابع ملهمش علاقة.');
+
+M(2,3,'book','عبارة: «التعلم العميق تقنية مختلفة تمامًا عن التعلم الآلي». الحكم؟',
+ ['صح، هما اتجاهان منفصلان','خطأ: التعلم العميق أسلوب من أساليب التعلم الآلي','صح، لأن العميق بيستخدم شبكات والآلي لا','خطأ، لأن التعلم الآلي جزء من التعلم العميق'],
+ 1,
+ 'الصح التاني، وده سؤال من الكتاب. التعلم العميق أسلوب ضمن التعلم الآلي. الرابع بيعكس العلاقة، والأول والتالت بيقولوا إنهم منفصلين وده غلط.');
+
+M(2,3,'book','أي خيار مش مثالًا مناسبًا على الذكاء الاصطناعي التوليدي؟',
+ ['ChatGPT','أداة توليد صور من نص','مرشّح الرسائل المزعجة','أداة توليد صوت'],
+ 2,
+ 'الصح التالت. مرشّح الرسائل المزعجة بيعمل <b>تصنيفًا</b>، مش توليد محتوى جديد. باقي التلاتة كلهم بينشئوا محتوى: نص وصورة وصوت.');
+
+M(2,3,'book','أي وصف صحيح للشبكة العصبية الاصطناعية (ANN)؟',
+ ['نسخة مطابقة للمخ البشري','نموذج حاسوبي مستوحى بصورة مبسطة من ترابط العصبونات، وأوزانه بتتغير أثناء التدريب','جدول ثابت من القواعد المبرمجة','قاعدة بيانات لتخزين الصور'],
+ 1,
+ 'الصح التاني. الكتاب بيقول «مستوحى بصورة مبسطة»، والأوزان بتتغير أثناء التدريب علشان تتعلم الأنماط. الأول مبالغة، والتالت ده عكس فكرة التعلم، والرابع ملوش علاقة.');
+
+M(2,4,'prop','طالب قال: «الذكاء الاصطناعي والتعلم الآلي لهم نفس المعنى». الحكم؟',
+ ['صح، المصطلحان مترادفان','خطأ: الذكاء الاصطناعي مجال واسع، والتعلم الآلي فرع منه','صح، لأن كلاهما يستخدم البيانات','خطأ، لأن التعلم الآلي أوسع من الذكاء الاصطناعي'],
+ 1,
+ 'الصح التاني، وهو سؤال من الكتاب حرفيًا. الذكاء الاصطناعي مجال واسع، والتعلم الآلي إحدى التقنيات جواه. الرابع بيعكس العلاقة.');
+
+M(2,4,'prop','إيه أدق وصف للهلوسة في الذكاء الاصطناعي التوليدي؟',
+ ['إن النظام يرفض الإجابة ويقول مش عارف','إن النظام يولّد معلومة غير صحيحة أو غير مدعومة لكنها تبدو مقنعة','إن النظام يتعطل ويقفل','إن النظام يسرق بيانات المستخدم'],
+ 1,
+ 'الصح التاني. الخطر إن الكلام يبدو معقولًا فتثق فيه. الأول مش هلوسة (ده رفض)، والتالت عطل تقني، والرابع مشكلة أمنية مختلفة.');
+
+/* ---------- مقالي ---------- */
+E(2,1,'prop','عرّف الذكاء الاصطناعي والتعلم الآلي، وفرّق بينهم بمثال واحد.',
+ ['الذكاء الاصطناعي مجال واسع لمهام ذكية','التعلم الآلي فرع منه بيتعلم أنماطًا من البيانات','الفرق: التعلم الآلي وسيلة ضمن المجال الأوسع','مثال يوضح الفرق'],
+ [['مجال واسع','مجال','انظمه حاسوبيه','مهام ذكيه'],
+  ['فرع','يتعلم انماط','انماط من البيانات','بدل برمجه'],
+  ['فرع منه','ضمنه','جزء منه','وسيله'],
+  ['مثال','تصنيف','توصيه','مرشح','يوتيوب']],
+ 'الذكاء الاصطناعي مجال واسع بيضم أنظمة حاسوبية بتنفذ مهام زي التعلم والتنبؤ والتعرف وتوليد المحتوى. والتعلم الآلي فرع من المجال ده، بتتعلم فيه النماذج أنماطًا من البيانات علشان تعمل تنبؤات أو تصنيفات، بدل برمجة كل قاعدة صراحة. الفرق إن الذكاء الاصطناعي هو الباب الكبير، والتعلم الآلي وسيلة جواه. مثال: مرشّح الرسائل المزعجة بيتعلم من آلاف الرسائل، وده تطبيق للتعلم الآلي داخل مجال الذكاء الاصطناعي.',
+ [['نفس المعنى','مترادفان','هما حاجه واحده']]);
+
+E(2,1,'book','عرّف التعلم العميق، واذكر مثالين عليه، وبيّن علاقته بالتعلم الآلي.',
+ ['أسلوب من أساليب التعلم الآلي','يعتمد على شبكات عصبية متعددة الطبقات','يتعلم تمثيلات وأنماطًا معقدة','مثالان: تحليل الصور والتعرف على الكلام'],
+ [['اسلوب','ضمن','نوع من'],
+  ['شبكات عصبيه','طبقات','متعدده الطبقات'],
+  ['انماط معقده','تمثيلات','معقده'],
+  ['تحليل الصور','التعرف علي الكلام','الصور','الكلام']],
+ 'التعلم العميق أسلوب من أساليب التعلم الآلي، بيعتمد على شبكات عصبية متعددة الطبقات، ويقدر يتعلم تمثيلات وأنماطًا معقدة من البيانات. مثالين: تحليل الصور، والتعرف على الكلام. وعلاقته بالتعلم الآلي إنه أسلوب ضمنه، مش تقنية منفصلة عنه.',
+ [['تقنيه مختلفه تماما','منفصل تماما','مختلف تماما']]);
+
+E(2,2,'book','صنّف كل مثال في الفئة الأنسب (تعلم آلي / تعلم عميق / ذكاء اصطناعي توليدي)، وفسّر اختيارًا واحدًا: (١) تصنيف الرسائل المزعجة تلقائيًا (٢) التعرف على المشاة على الطريق في القيادة الذاتية (٣) توليد صور جديدة من نص (٤) التوصية بمنتجات حسب سجل المشتريات.',
+ ['تصنيف الرسائل المزعجة = تعلم آلي','التعرف على المشاة = تعلم عميق','توليد صور من نص = توليدي','التوصية بالمنتجات = تعلم آلي','تفسير واضح لاختيار واحد على الأقل'],
+ [['مزعجه','مرشح','تصنيف الرسائل'],
+  ['المشاه','تعرف','القياده الذاتيه'],
+  ['توليد صور','صور جديده','من نص'],
+  ['توصيه','منتجات','سجل'],
+  ['لان','يعني','بسبب','ففسر','تفسير']],
+ 'التصنيف: (١) تصنيف الرسائل المزعجة = تعلم آلي، لأنه تصنيف أنماط من بيانات سابقة. (٢) التعرف على المشاة = تعلم عميق، لأنه بيعتمد على شبكات عصبية متعددة الطبقات في تحليل الصور. (٣) توليد صور من نص = ذكاء اصطناعي توليدي، لأنه بينشئ محتوى جديدًا. (٤) التوصية بالمنتجات = تعلم آلي، لأنه بيتنبأ بالتفضيلات من سلوك سابق. والتفسير: اخترت (٣) لأنه الوحيد اللي بيولّد محتوى جديدًا، والباقي تصنيف أو تنبؤ.',
+ []);
+
+E(2,2,'book','اشرح العلاقة بين الذكاء الاصطناعي والتعلم الآلي والتعلم العميق والذكاء الاصطناعي التوليدي، ولماذا وصفها الكتاب بأنها علاقة تعليمية مبسطة.',
+ ['التعلم الآلي فرع من الذكاء الاصطناعي','التعلم العميق أسلوب ضمن التعلم الآلي','أغلب أنظمة التوليدي الحديثة تعتمد على التعلم العميق','ليست تسلسل احتواء صارم في كل حالة، والأنظمة ضيقة النطاق'],
+ [['فرع من الذكاء','فرع','ضمن الذكاء'],
+  ['اسلوب ضمن','ضمن التعلم الالي','اسلوب من'],
+  ['تعتمد علي التعلم العميق','علي التعلم العميق','علي نماذج التعلم العميق','غالبيه'],
+  ['ليست تسلسل','مش تسلسل','ليست صارمه','ضيق النطاق','مش احتواء صارم']],
+ 'العلاقة إن التعلم الآلي فرع من الذكاء الاصطناعي، والتعلم العميق أسلوب ضمن التعلم الآلي، وأغلب أنظمة الذكاء الاصطناعي التوليدي الحديثة بتعتمد على نماذج التعلم العميق. والكتاب وصفها بأنها علاقة تعليمية مبسطة، لأنها للفهم مش تسلسل احتواء صارم في كل الحالات، ولأن في أنظمة بتجمع أكتر من أسلوب، ومعظم الأنظمة الحالية ضيقة النطاق.',
+ []);
+
+E(2,2,'prop','أداة زي ChatGPT: بتخص أنهي فئة؟ وليه؟ وإيه الفرق بينها وبين مرشّح الرسائل المزعجة؟',
+ ['ChatGPT ذكاء اصطناعي توليدي','بيولّد محتوى جديدًا (نص) من أنماط التدريب','أغلب أنظمته الحديثة تعتمد على التعلم العميق','مرشّح الرسائل المزعجة بيعمل تصنيفًا لا توليدًا'],
+ [['توليدي','genai','توليد'],
+  ['يولد','بيولّد','ينشئ','محتوي جديد','نص جديد'],
+  ['تعلم عميق','شبكات عصبيه','نماذج عميقه'],
+  ['تصنيف','مش توليد','لا يولد','تصنف']],
+ 'ChatGPT بيخص الذكاء الاصطناعي التوليدي، لأنه بينشئ محتوى جديدًا زي النص اعتمادًا على الأنماط اللي اتعلمها من بيانات التدريب، وأغلب أنظمته الحديثة بتعتمد على التعلم العميق. الفرق إن مرشّح الرسائل المزعجة بيعمل تصنيفًا (مزعجة أو سليمة)، إنما ChatGPT بيولّد نصًا جديدًا.',
+ []);
+
+E(2,3,'book','اشرح خطر الهلوسة في الذكاء الاصطناعي التوليدي، واذكر إجراء مناسبًا للتحقق من مخرجاته. (٦ درجات)',
+ ['الهلوسة: توليد معلومة غير صحيحة أو غير مدعومة تبدو مقنعة','الخطر: استخدام الناتج كإجابة نهائية في تقرير أو قرار','التحقق من المخرجات ومصادرها','الإجراء: الرجوع لمصدر موثوق قبل الاعتماد على المعلومة'],
+ [['غير صحيحه','غير مدعومه','تبدو مقنعه','هلوسه'],
+  ['تقرير','واجب','قرار','الثقه','خطر'],
+  ['تحقق','التحقق','مراجعه','راجع'],
+  ['مصدر موثوق','مصادر','المصدر','تاكد']],
+ 'الهلوسة إن النظام التوليدي يطلّع معلومة غير صحيحة أو غير مدعومة، لكنها تبدو مقنعة. والخطر إن الطالب ياخد الناتج ويكتبه في تقرير مدرسي كأنه حقيقة. علشان كده لازم نتحقق من المخرجات ومصادرها: نرجع للمصدر الأصلي أو لكتاب موثوق قبل ما نعتمد على أي معلومة، ولو مفيش مصدر واضح نعتبرها غير مؤكدة.',
+ [['الهلوسه معناها انه بيكدب','بيكدب عن قصد','يهدد']]);
+
+E(2,3,'book','لماذا قد يواجه نظام الذكاء الاصطناعي صعوبة مع شيء نادرًا ما رآه في بياناته؟ واذكر ما ينبغي فعله عندها.',
+ ['النظام بيتعلم الأنماط من بيانات التدريب','الحاجة النادرة أو غير الممثلة ما عندهاش نمط كافٍ','النتيجة: تخمين ضعيف أو خاطئ','الحل: بيانات أكتر تمثيلًا أو تحقق بشري من الناتج'],
+ [['يتعلم','انماط','بيانات التدريب'],
+  ['نادره','غير ممثله','ما شافهاش','قليله'],
+  ['تخمين','ضعيف','خطا','دقه اقل'],
+  ['بيانات اكتر','تحقق','مراجعه بشريه','تمثيل افضل']],
+ 'النظام بيتعلم الأنماط من بيانات التدريب، فلو حاجة نادرة أو غير ممثلة في البيانات، ما يبقاش عنده نمط كافي عنها، فيبقى تخمينه ضعيف أو خاطئ. وعلشان كده لازم بيانات أكتر تمثيلًا للواقع، ومراجعة بشرية أو تحقق من الناتج قبل الاعتماد عليه.',
+ []);
+
+E(2,3,'book','مزارع عايز نظام ذكاء اصطناعي يميز صور المحاصيل السليمة من المصابة بالأمراض. اشرح نوع البيانات اللي النظام محتاجها للتدريب، وحدد عاملًا واحدًا ممكن يخلي تنبؤه خاطئًا.',
+ ['صور مصنفة لمحاصيل سليمة ومصابة (بيانات تدريب موسومة)','تنوع كافٍ في الصور والإضاءة والظروف','عامل يخلي التنبؤ خاطئًا: بيانات غير كافية أو غير ممثلة أو متحيزة','أو صور جديدة مختلفة عن بيانات التدريب'],
+ [['صور','بيانات تدريب','موسومه','مصنفه'],
+  ['تنوع','كافي','ظروف','اضاءه','انواع'],
+  ['غير ممثله','غير كافيه','متحيزه','ناقصه'],
+  ['جديده','مختلفه','ما شافهاش']],
+ 'النظام محتاج صور كتير للمحاصيل، كل صورة موسومة هل المحصول سليم ولا مصاب، وبتنوع كافي في الأنواع والإضاءة وزوايا التصوير. وأي عامل زي بيانات غير كافية أو غير ممثلة أو متحيزة، أو صور جديدة مختلفة عن اللي اتدرب عليها، ممكن يخلي التنبؤ خاطئًا.',
+ []);
+
+E(2,4,'prop','طالب كتب: «الذكاء الاصطناعي والتعلم الآلي نفس المعنى، والتعلم العميق تقنية منفصلة تمامًا، والذكاء الاصطناعي التوليدي مش بيتعلم من بيانات». صحّح العبارة نقطة نقطة.',
+ ['الذكاء الاصطناعي مجال واسع والتعلم الآلي فرع منه','التعلم العميق أسلوب ضمن التعلم الآلي وليس منفصلًا','التوليدي بيعتمد على أنماط تعلمها من بيانات التدريب','أغلب أنظمة التوليدي الحديثة تعتمد على التعلم العميق'],
+ [['فرع','ضمن','مجال واسع'],
+  ['اسلوب ضمن','ضمن التعلم الالي','ليس منفصل'],
+  ['بيانات التدريب','انماط','تعلمها','بيتعلم'],
+  ['تعلم عميق','نماذج عميقه','شبكات عصبيه']],
+ 'التصحيح: (١) الذكاء الاصطناعي مجال واسع، والتعلم الآلي فرع منه، مش نفس المعنى. (٢) التعلم العميق أسلوب ضمن التعلم الآلي، مش تقنية منفصلة. (٣) الذكاء الاصطناعي التوليدي بيعتمد على الأنماط اللي اتعلمها من بيانات التدريب، وأغلب أنظمته الحديثة بتعتمد على التعلم العميق.',
+ []);
+
+E(2,4,'prop','طالب كتب: «الشبكة العصبية نسخة من المخ البشري، ومعظم أنظمة الذكاء الاصطناعي الحالية عامة وتعمل في أي مهمة». صحّح العبارة.',
+ ['الشبكة العصبية مستوحاة بصورة مبسطة من ترابط العصبونات','ليست نسخة من المخ','معظم الأنظمة الحالية ضيقة النطاق','مصممة لمهمة محددة أو مجموعة محدودة من المهام'],
+ [['مبسطه','بصوره مبسطه','مستوحي','مستوحاه'],
+  ['ليست نسخه','مش نسخه','ليست مطابقه'],
+  ['ضيق النطاق','ضيفه','محدوده'],
+  ['مهمه محدده','مجموعه محدوده','مهام محدوده']],
+ 'التصحيح: الشبكة العصبية نموذج حاسوبي مستوحى بصورة مبسطة من فكرة ترابط العصبونات، فهي مش نسخة من المخ البشري. ومعظم أنظمة الذكاء الاصطناعي الحالية ضيقة النطاق، يعني مصممة لمهمة محددة أو مجموعة محدودة من المهام، مش عقل عام يعمل أي حاجة.',
+ []);
+
+/* ================== بيانات الأسئلة — الدرس ١-٣ ================== */
+
+/* ---------- اختيار من متعدد ---------- */
+M(3,1,'book','إيه اللي بيعمله نظام التوصية؟',
+ ['بيترجم النص للغات مختلفة','بيتنبأ بالتفضيلات من بيانات السلوك السابق ويعرض توصيات','بيخزن الصور في قاعدة بيانات','بيشفّر الاتصال بالإنترنت'],
+ 1,
+ 'الصح التاني، وهو تعريف الكتاب. الأول ده الترجمة الآلية، والتالت شغل تخزين، والرابع موضوع أمن الشبكات.');
+
+M(3,1,'book','المساعد الصوتي بيعمل إيه بالظبط؟',
+ ['بيتعرف على الصوت ويفهم الأوامر وينفذها','بيرسم صور من نص','بيصنّف جودة المنتجات في المصنع','بيتنبأ بأعطال الآلات'],
+ 0,
+ 'الصح الأول. التاني توليد صور، والتالت فحص جودة في التصنيع، والرابع صيانة تنبؤية. كلهم وظايف مختلفة عن المساعد الصوتي.');
+
+M(3,2,'book','استخدام البيانات للتنبؤ بأعطال الآلات قبل وقوعها اسمه إيه، وفي أنهي قطاع؟',
+ ['التشخيص بالصور — الرعاية الصحية','الصيانة التنبؤية — التصنيع','تحسين المسارات — اللوجستية','الكشف عن الآفات — الزراعة'],
+ 1,
+ 'الصح التاني: الصيانة التنبؤية في التصنيع. باقي الاختيارات بيدّوا وظايف تانية لقطاعات تانية، وده الفخ الشائع في أسئلة التوزيع.');
+
+M(3,2,'book','الكشف عن الأمراض من صور الأشعة السينية والتصوير المقطعي يخص أنهي قطاع؟',
+ ['الزراعة','التصنيع','الرعاية الصحية','الخدمات اللوجستية'],
+ 2,
+ 'الصح الرعاية الصحية. الزراعة للآفات والحصاد، والتصنيع لفحص الجودة والصيانة، واللوجستية لمسارات التوصيل.');
+
+M(3,2,'prop','شركة توصيل بتستخدم نظامًا يقلل وقت الطريق ويوزّع الأوردرات على السواقين. ده تطبيق في…',
+ ['الخدمات اللوجستية','الرعاية الصحية','الزراعة','التعليم'],
+ 0,
+ 'الصح اللوجستية، لأن تحسين مسارات التوصيل من أمثلة الكتاب في الخدمات اللوجستية. باقي القطاعات وظايفها مختلفة.');
+
+M(3,3,'book','أي خيار مش من «ما يتطلب الحذر عند استخدام الذكاء الاصطناعي»؟',
+ ['الأحكام الأخلاقية','إيجاد الأنماط وتصنيفها','الأحكام اللي بتشمل المعلومات الشخصية أو الخصوصية','اتخاذ القرار النهائي'],
+ 1,
+ 'الصح التاني، وده سؤال من الكتاب. إيجاد الأنماط وتصنيفها من «ما يبرع فيه» مش من الحذر. التلاتة التانية كلهم من قائمة الحذر.');
+
+M(3,3,'book','مشكلة الصندوق الأسود معناها إيه؟',
+ ['إن الجهاز لونه أسود','إنه من غير الواضح كيف توصل الذكاء الاصطناعي لحكمه','إن قاعدة البيانات مقفولة بكلمة سر','إن النظام لا يعمل بدون إنترنت'],
+ 1,
+ 'الصح التاني. المشكلة إن طريقة الوصول للحكم مش ظاهرة، فبيصعب تقييم النتيجة واكتشاف الخطأ. باقي الاختيارات معاني حرفية أو مشاكل تقنية تانية.');
+
+M(3,3,'book','إمتى تزيد الحاجة للإشراف البشري على قرارات النظام؟',
+ ['كلما قلّت بيانات التدريب','كلما ارتفع أثر الخطأ أو خطورة القرار','كلما كان النظام أسرع','كلما كان الجهاز أرخص'],
+ 1,
+ 'الصح التاني. الكتاب بيقول إن الحكم البشري ضروري خصوصًا في الاستخدامات اللي بتأثر في حياة الأشخاص وحقوقهم، وكل ما أثر الخطأ أعلى كل ما الإشراف أوجب. الباقي مش له علاقة بدرجة الخطورة.');
+
+M(3,4,'book','عبارة: «الترجمة الآلية نظام بيترجم فيه البشر اللغات الأجنبية يدويًا». الحكم؟',
+ ['صح، لأن الترجمة تحتاج بشرًا','خطأ: الترجمة الآلية بتترجم النص تلقائيًا بالنظام','صح، لأن النظام يساعد البشر فقط','خطأ، لأن الترجمة الآلية لا وجود لها'],
+ 1,
+ 'الصح التاني، وده فخ حرفي من أسئلة الكتاب. الترجمة الآلية تلقائية، مش ترجمة بشرية يدوية. الرابع غلط لأنها موجودة فعلًا زي Google Translate.');
+
+M(3,4,'prop','طالب قال: «ينفع نسيب الأحكام الأخلاقية بالكامل للذكاء الاصطناعي». الحكم؟',
+ ['صح، لأن النظام أدق من البشر','خطأ: القرارات ذات البعد الأخلاقي من «ما يتطلب الحذر» ويجب أن يبقى فيها حكم بشري','صح، طالما البيانات كبيرة','خطأ، لأن النظام لا يستطيع التصنيف'],
+ 1,
+ 'الصح التاني. القرارات ذات البعد الأخلاقي والتحيز من قائمة الحذر، والكتاب بيأكد إن الحكم البشري ضروري في الأخلاق والخصوصية والمسؤولية. الرابع غلط لأن النظام بيصنّف فعلًا، بس مش هو اللي يقرر أخلاقيًا.');
+
+/* ---------- مقالي ---------- */
+E(3,1,'book','عرّف نظام التوصية والترجمة الآلية، واذكر مثالًا على كل واحد من حياتك.',
+ ['نظام التوصية يتنبأ بالتفضيلات من بيانات السلوك السابق','يعرض توصيات للمستخدم','الترجمة الآلية تترجم النص تلقائيًا بين اللغات','مثالان صحيحان'],
+ [['يتنبأ','التفضيلات','السلوك السابق','بيانات السلوك'],
+  ['توصيات','يعرض','يقترح'],
+  ['ترجمه آليه','تلقائيا','ترجمه النص'],
+  ['يوتيوب','امازون','سبوتيفاي','جوجل ترانسليت','deepl','ترجمه']],
+ 'نظام التوصية نظام بيتنبأ بتفضيلات المستخدم من بيانات سلوكه السابق، وبعدها يعرض له توصيات، زي يوتيوب اللي بيقترح فيديوهات على مزاجك. والترجمة الآلية تقنية بتترجم النص تلقائيًا إلى لغات مختلفة، زي Google Translate.',
+ []);
+
+E(3,1,'book','اذكر أربع خدمات للذكاء الاصطناعي في الحياة اليومية، ووظيفة كل واحدة.',
+ ['نظام التوصية ووظيفته','المساعد الصوتي ووظيفته','الترجمة الآلية ووظيفتها','التعرف على الوجه ووظيفته'],
+ [['توصيه','يتنبأ','تفضيلات'],
+  ['مساعد صوتي','الصوت','الاوامر','siri'],
+  ['ترجمه آليه','ترجمه','لغات'],
+  ['تعرف علي الوجه','الوجوه','فتح الهاتف','كاميرا']],
+ 'أربع خدمات: نظام التوصية ووظيفته التنبؤ بالتفضيلات وعرض توصيات. المساعد الصوتي ووظيفته التعرف على الصوت وفهم الأوامر وتنفيذها. الترجمة الآلية ووظيفتها ترجمة النص تلقائيًا بين اللغات. التعرف على الوجه ووظيفته الكشف عن وجوه الأشخاص والتعرف عليها تلقائيًا، زي فتح الهاتف.',
+ []);
+
+E(3,2,'book','وزّع الأمثلة دي على القطاع الأنسب (رعاية صحية / زراعة / تصنيع / لوجستية) مع التعليل: (١) تحسين مسارات التوصيل (٢) الكشف عن الأمراض من صور الأشعة (٣) الكشف عن الآفات والأمراض في المحصول (٤) أتمتة فحص جودة المنتج.',
+ ['تحسين مسارات التوصيل = لوجستية','التشخيص بالصور = رعاية صحية','الكشف عن الآفات = زراعة','فحص جودة المنتج = تصنيع','تعليل واضح'],
+ [['لوجستي','مسارات التوصيل'],
+  ['صحيه','الاشعه','التشخيص'],
+  ['زراعه','الافات','المحصول'],
+  ['تصنيع','جوده المنتج'],
+  ['لان','لأنه','بسبب','يعني']],
+ 'التوزيع: (١) تحسين مسارات التوصيل في الخدمات اللوجستية، لأن الهدف تقليل وقت ومسافة التوصيل. (٢) الكشف عن الأمراض من صور الأشعة في الرعاية الصحية، لأن ده تشخيص طبي بالصور. (٣) الكشف عن الآفات والأمراض في الزراعة، لأنه بيخص المحصول. (٤) أتمتة فحص جودة المنتج في التصنيع، لأنها مرحلة في خط الإنتاج.',
+ []);
+
+E(3,2,'book','لماذا يناسب الذكاء الاصطناعي بعض المهام بينما يتطلب الحذر في مهام أخرى؟ (٦ درجات)',
+ ['يبرع في إيجاد الأنماط والتصنيف والتعرف والتنبؤ','يتطلب الحذر في الأحكام الأخلاقية والخصوصية','يتطلب الحذر في القرارات عالية الأثر وتحديد المسؤولية','الحكم البشري ضروري كل ما أثر القرار ارتفع'],
+ [['انماط','تصنيف','تعرف','تنبؤ'],
+  ['اخلاقيه','خصوصيه','تمييز','تحيز'],
+  ['قرارات عاليه الاثر','المسؤوليه','اتخاذ القرار النهائي'],
+  ['حكم بشري','اشراف بشري','مراجعه بشريه']],
+ 'النظام بيناسبه المهام اللي أساسها أنماط في بيانات كبيرة: التصنيف، والتعرف على الصور والصوت، والتنبؤ الاحتمالي. لكنه بيتطلب حذرًا في الأحكام الأخلاقية واللي بتشمل معلومات شخصية أو خصوصية، وفي القرارات عالية الأثر وتحديد المسؤولية، لأن بيانات التدريب ممكن تبقى غير كافية أو متحيزة. علشان كده الحكم البشري لازم يفضل موجود، وكل ما أثر القرار أعلى كل ما الإشراف البشري أوجب.',
+ [['مش محتاج بشر','مفيش داعي للبشر']]);
+
+E(3,2,'book','مكتبة مدرسية عايزة تستخدم الذكاء الاصطناعي للتوصية بكتب للطلاب حسب اللي استعاروه قبل كده. اشرح كيف سيعمل النظام، وحدد احتياطًا واحدًا لازم تراعيه المدرسة.',
+ ['النظام نظام توصية بيتنبأ بالتفضيلات من سجل الاستعارة','يعرض توصيات مناسبة لكل طالب','الاحتياط: خصوصية بيانات الطلاب','أو: تحيز التوصيات وتقليل تنوع الاختيار'],
+ [['توصيه','يتنبأ','سجل','الاستعاره'],
+  ['يقترح','يعرض','مناسبه'],
+  ['خصوصيه','بيانات الطلاب','موافقه'],
+  ['تحيز','تنوع','قصر الاختيار','حصر']],
+ 'النظام هيشتغل كنظام توصية: يقرا سجل استعارة كل طالب، ويستنتج منه أنماط التفضيل، وبعدها يعرض له كتب قريبة من اهتمامه. والاحتياط المهم إن بيانات الطلاب شخصية، فلازم حماية الخصوصية والموافقة على استخدام السجل، وكمان مراعاة إن التوصيات ما تحصرش الطالب في نوع واحد وتقلل تنوع قراءته.',
+ []);
+
+E(3,3,'book','لماذا يجب أن يؤكد التشخيص النهائي طبيب بشري بدلًا من تركه للذكاء الاصطناعي وحده؟',
+ ['القرار طبي عالي الأثر ويؤثر في حياة الإنسان','النظام قد يخطئ أو تكون بياناته غير كافية أو غير ممثلة','الحكم البشري ضروري في الأخلاق والمسؤولية','تحديد المسؤولية عن النتيجة لازم يكون واضحًا'],
+ [['عاليه الاثر','حياه الانسان','صحي','قرار طبي'],
+  ['يخطئ','غير كافيه','غير ممثله','متحيزه'],
+  ['حكم بشري','مسؤوليه','اخلاق'],
+  ['مسؤوليه','المسؤول']],
+ 'لأن التشخيص الطبي قرار عالي الأثر بيأثر في حياة الإنسان وحقوقه. والنظام رغم براعته في التعرف على الصور، ممكن يخطئ أو تكون بيانات تدريبه غير كافية أو غير ممثلة أو متحيزة. والحكم البشري ضروري في الأخلاق والمسؤولية، ولازم يكون فيه طرف واضح يتحمل مسؤولية القرار النهائي. فالنظام يساعد ويرشّح، والطبيب يؤكد.',
+ [['النظام ادق من الطبيب','مش محتاج طبيب']]);
+
+E(3,3,'book','اشرح مشكلة الصندوق الأسود، واذكر أثرها على الثقة في النظام.',
+ ['تعريف: عدم وضوح كيفية توصل النظام إلى حكمه','أثره: يصعب تقييم النتيجة','أثره: يصعب اكتشاف الأخطاء أو التحيز','يرتبط بالحاجة إلى التفسير والمساءلة'],
+ [['غير واضح','مش واضح','كيفيه الوصول','طريقه الوصول'],
+  ['صعب تقييم','تقييمها','تقييم النتيجه'],
+  ['اكتشاف الاخطاء','التحيز','اكتشاف الخطا'],
+  ['تفسير','مساءله','شفافيه','ثقه']],
+ 'مشكلة الصندوق الأسود إنه من غير الواضح كيف وصل النظام لحكمه. وأثرها إنه لما آلية الوصول للنتيجة تبقى غامضة، بيصعب تقييم النتيجة نفسها، وبيصعب اكتشاف الأخطاء أو التحيز فيها. وده بيقلل الثقة، وبيخلّي الحاجة للتفسير والمساءلة أكبر.',
+ []);
+
+E(3,3,'book','اختر صناعة من (الرعاية الصحية / التصنيع / الخدمات اللوجستية). اذكر فائدة واحدة واحتياطًا واحدًا لاستخدام الذكاء الاصطناعي فيها، وهل ينبغي الاعتماد على النظام وحده؟ اذكر سببين.',
+ ['اختيار صناعة وتحديد فائدة واقعية','ذكر احتياط مناسب (جودة البيانات/الخصوصية/المسؤولية)','توصية بمراجعة بشرية','سببان واضحان'],
+ [['صحيه','تصنيع','لوجستي'],
+  ['جوده البيانات','خصوصيه','مسؤوليه','تحيز','دقه'],
+  ['مراجعه بشريه','اشراف بشري','لا يعتمد وحده','بشري'],
+  ['لان','بسبب','لأنه']],
+ 'مثال التصنيع: الفائدة إن النظام يفحص جودة المنتج بسرعة ويكتشف العيوب اللي ممكن تفوت على العين البشرية، والصيانة التنبؤية تقلل التوقف المفاجئ. والاحتياط إن دقة النتائج بتتأثر بجودة بيانات التدريب، فلازم بيانات ممثلة ومحدثة. ومينفعش نعتمد على النظام وحده: أولًا لأن أثر الخطأ ممكن يكون كبيرًا على الإنتاج والسلامة، وثانيًا لأن تحديد المسؤولية لازم يبقى واضحًا لطرف بشري.',
+ []);
+
+E(3,4,'prop','طالب كتب: «مشكلة الصندوق الأسود معناها إن الجهاز معطّل، والترجمة الآلية بيعملها بشر يدويًا، وإيجاد الأنماط من الحاجات اللي تتطلب الحذر». صحّح العبارة نقطة نقطة.',
+ ['الصندوق الأسود = عدم وضوح كيفية الوصول للحكم','الترجمة الآلية تلقائية وليست بشرية','إيجاد الأنماط وتصنيفها من «ما يبرع فيه»','الحذر يخص الأخلاق والخصوصية والقرارات عالية الأثر'],
+ [['غير واضح','كيفيه الوصول','طريقه الوصول','مش معطل'],
+  ['تلقائي','تلقائيا','مش بشريه','بالنظام'],
+  ['يبرع','مش من الحذر','براعه'],
+  ['اخلاق','خصوصيه','قرارات عاليه الاثر']],
+ 'التصحيح: (١) الصندوق الأسود معناه عدم وضوح كيفية وصول النظام لحكمه، مش إن الجهاز معطّل. (٢) الترجمة الآلية بتترجم النص تلقائيًا، مش بشر يدويًا. (٣) إيجاد الأنماط وتصنيفها من «ما يبرع فيه» الذكاء الاصطناعي، والحذر بيخص الأحكام الأخلاقية والخصوصية والقرارات عالية الأثر.',
+ []);
+
+E(3,4,'prop','طالب كتب: «الحذر من الذكاء الاصطناعي معناه إنه ضعيف، وبيانات التدريب المتحيزة مش بتأثر على دقة النتائج». صحّح العبارة.',
+ ['الحذر مش ضعف: النظام بارع في الأنماط','الحذر لأن القرارات بتحتاج حكمًا بشريًا ومسؤولية','بيانات التدريب غير الكافية أو غير الممثلة أو المتحيزة تؤثر في الدقة','النتيجة: مخرجات غير عادلة أو غير دقيقة'],
+ [['بارع','مش ضعيف','قوي في الانماط'],
+  ['حكم بشري','مسؤوليه','اخلاق'],
+  ['بيانات التدريب','متحيزه','غير ممثله','غير كافيه'],
+  ['دقه','غير عادله','نتائج غلط','متحيزه']],
+ 'التصحيح: الحذر مش معناه إن النظام ضعيف، هو فعلًا بارع في إيجاد الأنماط والتصنيف والتعرف. الحذر لأن قراراته بتحتاج حكمًا بشريًا في الأخلاق والخصوصية والمسؤولية. وبيانات التدريب غير الكافية أو غير الممثلة أو المتحيزة بتأثر بشكل مباشر على دقة النتائج، وممكن تطلّع مخرجات غير عادلة.',
+ []);
+
+/* ================== بيانات الأسئلة — الدرس ١-٤ ================== */
+
+/* ---------- اختيار من متعدد ---------- */
+M(4,1,'book','إيه تعريف التحيز الخوارزمي؟',
+ ['خطأ برمجي بيمنع تشغيل النظام','انحراف أو نمط في المخرجات قد يؤدي إلى نتائج غير عادلة أو ضارة','سرعة معالجة أقل من المطلوب','طريقة لتشفير البيانات'],
+ 1,
+ 'الصح التاني، وهو تعريف الكتاب. الأول مشكلة تشغيل، والتالت مشكلة أداء، والرابع موضوع أمن. التحيز بيتعلق بالعدالة والضرر.');
+
+M(4,1,'book','الخصوصية في سياق الذكاء الاصطناعي معناها إيه؟',
+ ['إن مفيش بيانات خالص','التحكم في البيانات الشخصية التي تتم مشاركتها','إن البيانات تتشفر فقط','إن البيانات تتحفظ على ورق'],
+ 1,
+ 'الصح التاني. الخصوصية مش «صفر بيانات»، هي إنك تتحكم في اللي بيتشارك من بياناتك. التالت جزء تقني مش تعريف، والرابع مش عملي.');
+
+M(4,2,'book','الذكاء الاصطناعي القابل للتفسير (XAI) وظيفته إيه؟',
+ ['إنه يحدد مين المسؤول عن القرار','إنه يساعد البشر على فهم العوامل اللي أسهمت في وصول النظام لمخرج أو قرار','إنه يمنع النظام من الخطأ تمامًا','إنه يخزن بيانات المستخدمين'],
+ 1,
+ 'الصح التاني. الأول ده تعريف المساءلة مش XAI، والتالت مبالغة لأن أي نظام فيه احتمال خطأ، والرابع شغل تخزين بيانات ومالوش علاقة بالتفسير.');
+
+M(4,2,'book','المساءلة (Accountability) معناها إيه؟',
+ ['القدرة على شرح سبب القرار خطوة بخطوة','تحديد الجهات المسؤولة عن النظام وقراراته وآثاره وإمكان محاسبتها','حماية البيانات بكلمة سر','تحسين دقة النموذج'],
+ 1,
+ 'الصح التاني. الأول هو XAI، والكتاب بينبّه إن المساءلة مش القدرة على شرح القرار. التالت أمن بيانات، والرابع تحسين أداء.');
+
+M(4,2,'prop','مبدأ «عدم التمييز ظلمًا ضد أي شخص أو مجموعة بعينها» اسمه إيه؟',
+ ['الشفافية','العدالة','المساءلة','حماية الخصوصية'],
+ 1,
+ 'الصح العدالة. الشفافية عن وضوح المعلومات، والمساءلة عن تحديد من يُحاسب، وحماية الخصوصية عن التعامل مع البيانات الشخصية.');
+
+M(4,3,'book','أي خيار مش سببًا مناسبًا للتحيز الخوارزمي؟',
+ ['بيانات التدريب متحيزة','انعكاس نزعات تمييزية سابقة في البيانات','سرعة معالجة الحاسوب بطيئة','بيانات غير كافية عن سمات معينة'],
+ 2,
+ 'الصح التالت، وده فخ من أسئلة الكتاب. بطء الحاسوب مش سبب تحيز، هو مشكلة أداء. الأسباب الحقيقية: بيانات متحيزة أو ناقصة، أو تصميم النظام، أو طريقة استخدامه.');
+
+M(4,3,'book','أي مما يلي يمثل قضية خصوصية مرتبطة بالذكاء الاصطناعي؟',
+ ['التعرف على الأفراد وتتبعهم بالكاميرات في الأماكن العامة','تحسّن سرعة حوسبة النظام','إنشاء النظام أعمالًا إبداعية','زيادة حجم بيانات التدريب'],
+ 0,
+ 'الصح الأول. الكتاب بيذكر المراقبة بالتعرف على الوجه والجمع الجماعي للبيانات كقضايا خصوصية. التاني أداء، والتالت موضوع حقوق، والرابع مش قضية خصوصية في ذاته.');
+
+M(4,3,'prop','«المساءلة هي القدرة على شرح القرار». الحكم؟',
+ ['صح تمامًا','خطأ: شرح القرار وظيفة XAI، والمساءلة تحديد من يُحاسب','صح، لأن الاتنين نفس الشيء','خطأ، لأن XAI لا علاقة له بالقرار'],
+ 1,
+ 'الصح التاني، وهو تنبيه الكتاب حرفيًا. XAI بيفسّر ليه القرار حصل، والمساءلة بتحدد مين يتحاسب على النتيجة. الرابع غلط لأن XAI بيتعلق بالقرار بشكل مباشر.');
+
+M(4,4,'prop','طالب قال: «لو النتيجة صحيحة، مفيش مشكلة إن طريقة اتخاذ القرار غير واضحة». الحكم؟',
+ ['صح، النتيجة هي المهمة','خطأ: عدم الوضوح بيصعّب تقييم النتيجة واكتشاف الأخطاء أو التحيز','صح، طالما البيانات كبيرة','خطأ، لأن كل النتائج خاطئة'],
+ 1,
+ 'الصح التاني، وده سؤال من الكتاب. لما آلية الوصول للنتيجة تبقى غير واضحة، يصعب تقييمها واكتشاف الأخطاء أو التحيز فيها. الرابع مبالغة غلط.');
+
+M(4,4,'prop','طالب قال: «لما الذكاء الاصطناعي ياخد حكمًا خاطئًا، المسؤول بيبقى محدد بوضوح دايمًا». الحكم؟',
+ ['صح، الشركة المطوّرة هي المسؤولة دائمًا','خطأ: توزيع المسؤولية بيختلف حسب النظام والاستخدام والقواعد، ومفيش توزيع واحد يصلح لكل السياقات','صح، المستخدم هو المسؤول دائمًا','خطأ، لأن مفيش مسؤول خالص'],
+ 1,
+ 'الصح التاني. الكتاب بيقول إن المسؤولية بتتوزع بين المطوّر والجهة المشغّلة والمستخدم، وبتختلف حسب السياق، ومفيش توزيع واحد يصلح لكل الحالات. الأول والتالت تعميم غلط، والرابع نفي كامل وده غلط كمان.');
+
+/* ---------- مقالي ---------- */
+E(4,1,'book','عرّف التحيز الخوارزمي، واذكر مصادره الأربعة.',
+ ['تعريف: انحراف أو نمط قد يؤدي لنتائج غير عادلة أو ضارة','المصدر الأول: البيانات','المصدر الثاني: تصميم النظام','المصدر الثالث: طريقة الاستخدام','المصدر الرابع: السياق البشري والاجتماعي'],
+ [['انحراف','نمط','غير عادله','ضاره'],
+  ['البيانات','بيانات التدريب'],
+  ['تصميم النظام','التصميم','بناء النظام'],
+  ['طريقه استخدامه','الاستخدام'],
+  ['السياق','البشري','الاجتماعي']],
+ 'التحيز الخوارزمي انحراف أو نمط في مخرجات النظام قد يؤدي إلى نتائج غير عادلة أو ضارة. ومصادره أربعة: البيانات، وتصميم النظام، وطريقة استخدامه، والسياق البشري والاجتماعي. وده مش مصدر واحد زي ما الناس بتفتكر.',
+ []);
+
+E(4,1,'book','اذكر المبادئ الأربعة الأساسية لأخلاقيات الذكاء الاصطناعي، ومع كل مبدأ معناه.',
+ ['العدالة: عدم التمييز ظلمًا','الشفافية: معلومات واضحة عن النظام واستخدامه وعملية القرار وحدوده','حماية الخصوصية: التعامل المناسب مع المعلومات الشخصية','المساءلة: تحديد الجهات المسؤولة وإمكان محاسبتها'],
+ [['العداله','عدم التمييز'],
+  ['الشفافيه','معلومات واضحه','واضحه ومناسبه'],
+  ['حمايه الخصوصيه','المعلومات الشخصيه','البيانات الشخصيه'],
+  ['المساءله','محاسبتها','الجهات المسؤوله']],
+ 'المبادئ الأربعة: العدالة ومعناها عدم التمييز ظلمًا ضد أي شخص أو مجموعة. الشفافية ومعناها إتاحة معلومات واضحة ومناسبة عن النظام واستخدامه وعملية اتخاذ القرار وحدوده. حماية الخصوصية ومعناها التعامل مع المعلومات الشخصية بشكل مناسب وحمايتها. والمساءلة ومعناها تحديد الجهات المسؤولة عن النظام وقراراته وآثاره وإمكان محاسبتها.',
+ []);
+
+E(4,2,'book','اشرح كيف يمكن أن ينشأ التحيز الخوارزمي في نظام ذكاء اصطناعي للتوظيف، وكيف يمكن تقليله. (٦ درجات)',
+ ['البيانات: بيانات تدريب غير كافية أو غير ممثلة أو تعكس نزعات سابقة','التصميم: متغيرات غير مناسبة أو متغير بديل يمثل سمة محمية','الاستخدام أو السياق: استخدام النظام في غير غرضه أو في سياق منحاز','التقليل: فحص تمثيل البيانات واختبار النتائج على فئات مختلفة','التقليل: العدالة والشفافية والمراجعة البشرية'],
+ [['بيانات','غير ممثله','غير كافيه','نزعات'],
+  ['تصميم','متغير بديل','متغيرات','سمه محميه'],
+  ['استخدام','سياق'],
+  ['فحص','تمثيل','اختبار','فئات مختلفه'],
+  ['العداله','الشفافيه','مراجعه بشريه','اشراف']],
+ 'التحيز ممكن ينشأ من البيانات لو كانت غير كافية عن سمات معينة أو بتعكس نزعات تمييزية سابقة. وممكن ينشأ من التصميم لو اتدخلت متغيرات غير مناسبة، أو متغير بديل بيمثل بشكل غير مباشر سمة محمية. وممكن كمان ينشأ من طريقة الاستخدام أو من السياق البشري والاجتماعي. والتقليل بيتم بفحص تمثيل البيانات، واختبار النتائج على فئات مختلفة، والاستعانة بمبدأي العدالة والشفافية، مع مراجعة بشرية للقرارات.',
+ []);
+
+E(4,2,'prop','فرّق بين الذكاء الاصطناعي القابل للتفسير (XAI) والمساءلة والشفافية، بمثال واحد يوضح الفرق.',
+ ['XAI: فهم العوامل اللي أسهمت في القرار','المساءلة: تحديد من يُحاسب على النتيجة','الشفافية: إتاحة معلومات واضحة عن النظام وحدوده','مثال يوضح الفرق بينهم'],
+ [['xai','قابل للتفسير','العوامل','اسهمت'],
+  ['من يحاسب','مين يتحاسب','يتحاسب','الجهات المسؤوله','محاسبه'],
+  ['معلومات واضحه','واضحه ومناسبه','حدوده'],
+  ['مثال','كاميرا','توظيف','مدرسه']],
+ 'XAI هو الأساليب اللي بتساعدنا نفهم العوامل اللي أسهمت في وصول النظام لقرار معين، يعني ليه القرار حصل. المساءلة هي تحديد مين يتحاسب على النتيجة. الشفافية هي إتاحة معلومات واضحة عن النظام واستخدامه وحدوده. مثال: كاميرا تعرف على الوجه غلطت في تسجيل حضور طالب. XAI بيوضح ليه النظام شاف كده، والشفافية معناها إن المدرسة تعلن إنها بتستخدم الكاميرا وإزاي، والمساءلة معناها تحديد مين يتحاسب على الطالب اللي اتسجل غايب بالغلط.',
+ []);
+
+E(4,2,'book','مدرسة عايزة تركّب كاميرات تعرف على الوجه لتسجيل الحضور تلقائيًا. اذكر فائدة عملية واحدة، وقلقًا واحدًا يخص الخصوصية، وحدد من ينبغي أن يكون مسؤولًا لو الكاميرا أخطأت في التعرف على طالب.',
+ ['فائدة عملية: تسجيل حضور أسرع ودقيق','قلق خصوصية: مراقبة وتتبع الطلاب والتحكم في بياناتهم','مسؤولية: المدرسة أو الشركة المصنعة بحسب الأدوار، مع تعليل','الإشارة إلى أهمية وضوح المسؤولية'],
+ [['اسرع','توفير وقت','دقيق','تلقائي'],
+  ['خصوصيه','خصوصيتهم','مراقبه','تتبع','تتابع','بياناتهم','بيانات الطلاب'],
+  ['المدرسه','الشركه','المطور','المشغل'],
+  ['مسؤوليه','ادوار','واضح']],
+ 'الفائدة إن تسجيل الحضور يبقى أسرع وتلقائي بدل النداء اليدوي. والقلق إن الكاميرا بتعرّف على الطلاب وتتابعهم، وده بيخص التحكم في بياناتهم الشخصية وخصوصيتهم. ولو الكاميرا أخطأت، المسؤولية مش حاجة واحدة ثابتة: المدرسة هي الجهة المشغّلة اللي اعتمدت على النتيجة، والشركة المصنعة هي المطوّر اللي بنى النظام، وتوزيع المسؤولية بيتحدد حسب الأدوار والقواعد، ومهم إنه يبقى واضحًا ومعلنًا.',
+ []);
+
+E(4,3,'book','اشرح قضايا الخصوصية المرتبطة بالذكاء الاصطناعي، واذكر مثالًا على كل قضية.',
+ ['المراقبة بالتعرف على الوجه في الأماكن العامة','الجمع الجماعي لبيانات السلوك عبر الإنترنت وتحليلها','الخصوصية = التحكم في البيانات الشخصية اللي بتتشارك','مثال مناسب لكل قضية'],
+ [['مراقبه','تعرف علي الوجه','الكاميرات','تتبع'],
+  ['جمع','بيانات السلوك','كميات كبيره','تحليل'],
+  ['التحكم','البيانات الشخصيه','بتتشارك'],
+  ['مثال','كاميرا','موقع','تطبيق']],
+ 'قضايا الخصوصية اللي بيذكرها الدرس: المراقبة عبر تقنية التعرف على الوجه، لأن كاميرات الأماكن العامة تقدر تتعرف على الأفراد وتتبعهم. والجمع الجماعي للبيانات الشخصية، لأن كميات كبيرة من بيانات السلوك بتتجمع وتتحلل عبر الإنترنت. والخصوصية نفسها معناها التحكم في البيانات الشخصية التي تتم مشاركتها. مثال: كاميرا في مول بتتعرف على الوش، وتطبيق بيجمع سجل تصفحك.',
+ []);
+
+E(4,3,'book','كيف يمكن أن يساعد مبدأا العدالة والشفافية في معالجة التحيز الخوارزمي؟',
+ ['العدالة: عدم التمييز ظلمًا ضد شخص أو مجموعة','الشفافية: معلومات واضحة عن النظام وعملية اتخاذ القرار وحدوده','الشفافية بتسهّل اكتشاف الخطأ والتحيز وتقييمه','العدالة بتوجّه اختبار النتائج على فئات مختلفة وتصحيح الفروق'],
+ [['العداله','عدم التمييز'],
+  ['الشفافيه','معلومات واضحه','حدوده'],
+  ['اكتشاف','تقييم','التحقق'],
+  ['فئات','اختبار','تصحيح']],
+ 'العدالة بتوجّه إن النظام ما يميّزش ظلمًا ضد شخص أو مجموعة، فبتخلّينا نختبر النتائج على فئات مختلفة ونصحح أي فرق غير مبرر. والشفافية بتتطلب معلومات واضحة عن النظام واستخدامه وعملية اتخاذ القرار وحدوده، وده بيسهّل اكتشاف التحيز وتقييم النتائج بدل ما تفضل غامضة. الاتنين مع بعض بيخلّوا التحيز ظاهر وقابل للتصحيح.',
+ []);
+
+E(4,3,'book','اشرح أدوار المطوّر والجهة المشغّلة والمستخدم في مسؤولية نظام ذكاء اصطناعي، ولماذا لا يوجد توزيع واحد للمسؤولية يصلح لكل السياقات.',
+ ['المطوّر: بناء النظام وتصميمه واختباره','الجهة المشغّلة: تشغيل النظام والإشراف عليه','المستخدم: الاستخدام في الغرض المحدد','توزيع المسؤولية يختلف حسب النظام والاستخدام والقواعد المعمول بها'],
+ [['مطور','المطور','بناء النظام','تصميم'],
+  ['المشغل','الجهه المشغله','تشغيل','اشراف'],
+  ['المستخدم','الاستخدام','الغرض'],
+  ['يختلف','مفيش توزيع واحد','القواعد','السياق']],
+ 'المطوّر مسؤوليته بناء النظام وتصميمه واختباره، والجهة المشغّلة مسؤوليتها تشغيل النظام والإشراف عليه، والمستخدم مسؤوليته استخدامه في الغرض المحدد وبالشكل المناسب. ومفيش توزيع واحد يصلح لكل السياقات، لأن الأدوار والقواعد المعمول بها بتختلف حسب النظام ونوع الاستخدام والسياق، فالمسؤولية لازم تتحدد في كل حالة على حدة وتكون واضحة.',
+ []);
+
+E(4,4,'prop','طالب كتب: «المساءلة هي القدرة على شرح القرار، والتحيز بيجي من البيانات بس، ولو النتيجة صح مفيش مشكلة إن القرار غير واضح». صحّح العبارة نقطة نقطة.',
+ ['المساءلة تحدد من يُحاسب، وشرح القرار وظيفة XAI','التحيز ممكن يجي من البيانات أو التصميم أو الاستخدام أو السياق','عدم وضوح القرار بيصعّب تقييمه واكتشاف الأخطاء أو التحيز'],
+ [['من يحاسب','الجهات المسؤوله','محاسبه'],
+  ['تصميم','استخدام','سياق','اكتر من مصدر'],
+  ['صعب تقييم','اكتشاف','التحيز','غير واضح']],
+ 'التصحيح: (١) المساءلة هي تحديد الجهات المسؤولة عن النظام وقراراته وآثاره وإمكان محاسبتها، أما شرح سبب القرار فوظيفة الذكاء الاصطناعي القابل للتفسير XAI. (٢) التحيز ممكن ينشأ من البيانات أو تصميم النظام أو طريقة استخدامه أو السياق البشري والاجتماعي، مش من البيانات بس. (٣) عدم وضوح القرار مشكلة حتى لو النتيجة بدت صحيحة، لأنه بيصعّب تقييم النتيجة واكتشاف الأخطاء أو التحيز.',
+ []);
+
+E(4,4,'prop','طالب كتب: «بطء سرعة الحاسوب من أسباب التحيز الخوارزمي، وإنشاء الذكاء الاصطناعي لأعمال إبداعية من قضايا الخصوصية». صحّح العبارة.',
+ ['سرعة الحاسوب مش سبب للتحيز','أسباب التحيز: بيانات متحيزة أو ناقصة، تصميم، استخدام، سياق','قضايا الخصوصية: المراقبة بالتعرف على الوجه والجمع الجماعي للبيانات','إنشاء الأعمال الإبداعية موضوع حقوق لا خصوصية'],
+ [['سرعه الحاسوب','البطء','مش سبب'],
+  ['بيانات','تصميم','استخدام','سياق'],
+  ['مراقبه','تعرف علي الوجه','جمع','بيانات شخصيه'],
+  ['حقوق','مؤلف','مش خصوصيه','لا تخص الخصوصيه']],
+ 'التصحيح: (١) بطء سرعة الحاسوب مش سبب للتحيز، هو مشكلة أداء. أسباب التحيز هي بيانات التدريب غير الكافية أو المتحيزة، وتصميم النظام، وطريقة استخدامه، والسياق. (٢) إنشاء أعمال إبداعية مش قضية خصوصية، ده بيتعلق بحقوق استخدام أعمال محمية كبيانات تدريب. وقضايا الخصوصية هي المراقبة بالتعرف على الوجه، والجمع الجماعي للبيانات الشخصية.',
+ []);
+
+window.QDATA=Q;
+</script>
+<script>
+/* ============================================================
+   محرّك مساحة الوحدة الأولى
+   ============================================================ */
+(function(){
+'use strict';
+
+/* ---------- أدوات ---------- */
+var AR='٠١٢٣٤٥٦٧٨٩';
+function ar(n){ return String(n).replace(/[0-9]/g,function(d){return AR[+d];}); }
+function el(id){ return document.getElementById(id); }
+function $(sel,root){ return (root||document).querySelector(sel); }
+function $$(sel,root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); }
+
+/* ---------- التخزين ---------- */
+var KEY='u1-prog-v1';
+var storeOK=true, state={lessons:{},labs:{},answers:{}};
+try{
+  var raw=localStorage.getItem(KEY);
+  if(raw){ var p=JSON.parse(raw); if(p&&typeof p==='object'){ state.lessons=p.lessons||{}; state.labs=p.labs||{}; state.answers=p.answers||{}; } }
+  localStorage.setItem(KEY+'-probe','1'); localStorage.removeItem(KEY+'-probe');
+}catch(e){ storeOK=false; }
+var saveTimer=null;
+function save(){
+  if(!storeOK) return;
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(function(){
+    try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){ storeOK=false; paintSave(); }
+  },220);
+}
+function paintSave(){
+  var t=el('saveTag'); if(!t) return;
+  if(storeOK){ t.className='savetag on'; t.textContent='✓ الحفظ على الجهاز شغّال — تقدمك وإجاباتك هتفضل موجودة لما ترجع.'; }
+  else { t.className='savetag'; t.textContent='⚠️ الحفظ مش شغّال في العارض ده (عارض التطبيقات الداخلية ممكن يمنع الحفظ). افتح الملف في كروم علشان تقدمك يتحفظ.'; }
+}
+
+/* ---------- التقدم ---------- */
+var Q=window.QDATA||[];
+var TOTAL_Q=Q.length, TOTAL=4+8+Q.length;
+function countAnswers(){
+  var c=0;
+  for(var k in state.answers){ if(state.answers[k] && state.answers[k].done) c++; }
+  return c;
+}
+function computeProgress(){
+  var L=0; for(var i=1;i<=4;i++) if(state.lessons[i]) L++;
+  var LB=0; for(var j in state.labs) if(state.labs[j]) LB++;
+  var Q=countAnswers();
+  return {L:L,LB:LB,Q:Q,total:TOTAL,done:L+LB+Q};
+}
+function paintProgress(){
+  var p=computeProgress();
+  var pct=p.total?Math.round(p.done/p.total*100):0;
+  var f=el('pfill'); if(f) f.style.width=pct+'%';
+  var pp=el('ppct'); if(pp) pp.textContent=ar(pct)+'٪';
+  var pf=el('progFill'); if(pf) pf.style.width=pct+'%';
+  var pn=el('progNum'); if(pn) pn.textContent=ar(pct)+'٪';
+  var pd=el('progDetail');
+  if(pd){
+    if(p.done===0){ pd.innerHTML='لسه ما بدأتش. أول ما تقرا درس وتعلّم عليه «خلصت»، وتجرّب المعمل، وتجاوب الأسئلة، الشريط هيتحرك لوحده.'; }
+    else{
+      pd.innerHTML='خلصت <b>'+ar(p.L)+'</b> من ٤ دروس • جرّبت <b>'+ar(p.LB)+'</b> من ٨ معامل • جاوبت <b>'+ar(p.Q)+'</b> من ٨٠ سؤال'+
+        (pct>=100?' — <b>الوحدة كاملة! 🎉</b>':'');
+    }
+  }
+  var stT=el('stTotal'); if(stT) stT.textContent=ar(TOTAL_Q);
+  var okM=0,okE=0,wrong=0;
+  for(var k in state.answers){
+    var a=state.answers[k]; if(!a||!a.done) continue;
+    var it=Q[+k];
+    if(!it) continue;
+    if(it.t==='mcq'){ if(a.ok) okM++; else wrong++; }
+    else { if(a.pct>=100) okE++; else wrong++; }
+  }
+  var s1=el('stMcq'); if(s1) s1.textContent=ar(okM);
+  var s2=el('stEssay'); if(s2) s2.textContent=ar(okE);
+  var s3=el('stWrong'); if(s3) s3.textContent=ar(wrong);
+}
+
+/* ---------- شريط علوي ---------- */
+(function topbar(){
+  var bar=el('topbar'),btn=el('navtoggle'),nav=el('chipsnav');
+  if(!bar||!btn||!nav) return;
+  function close(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
+  btn.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    bar.classList.remove('hide');
+  });
+  $$('a',nav).forEach(function(a){ a.addEventListener('click',close); });
+  document.addEventListener('click',function(e){
+    if(!nav.classList.contains('open')) return;
+    if(nav.contains(e.target)||btn.contains(e.target)) return;
+    close();
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  var lastY=window.scrollY||0,tick=false;
+  window.addEventListener('scroll',function(){
+    if(tick) return; tick=true;
+    requestAnimationFrame(function(){
+      var y=window.scrollY||0;
+      if(!nav.classList.contains('open')){
+        if(y>150&&y>lastY+8) bar.classList.add('hide');
+        else if(y<lastY-8||y<=150) bar.classList.remove('hide');
+      }
+      var st=el('stickyTop');
+      if(st) st.classList.toggle('show',y>900);
+      lastY=y; tick=false;
+    });
+  },{passive:true});
+})();
+
+/* ---------- أزرار «خلصت الدرس» ---------- */
+$$('.lessonDone').forEach(function(b){
+  var n=b.getAttribute('data-lesson');
+  function paint(){
+    if(state.lessons[n]){ b.textContent='✓ متسجّل إنك خلصت الدرس ده — دوس للتغيير'; b.classList.add('ghost'); }
+    else { b.textContent='خلصت الدرس ده ✓'; b.classList.remove('ghost'); }
+  }
+  b.addEventListener('click',function(){
+    state.lessons[n]=!state.lessons[n];
+    if(!state.lessons[n]) delete state.lessons[n];
+    save(); paint(); paintProgress();
+  });
+  paint();
+});
+
+/* ============================================================
+   المعامل
+   ============================================================ */
+function labDone(id){ if(state.labs[id]) return; state.labs[id]=true; save(); paintProgress(); }
+
+/* ---- معمل ١: ترتيب المراحل ---- */
+(function(){
+  var slots=el('tlSlots'),pool=el('tlPool'),fb=el('tlFb');
+  if(!slots||!pool) return;
+  var items=[
+    {k:'حواسيب إلكترونية (ENIAC) في الأربعينيات–الستينيات',s:'ظهرت في الأربعينيات–الستينيات'},
+    {k:'حواسب شخصية في السبعينيات–الثمانينيات',s:'انتشرت في السبعينيات–الثمانينيات'},
+    {k:'إنترنت تجاري وويب في التسعينيات',s:'ظهر في التسعينيات'},
+    {k:'هواتف ذكية في العقد الأول من الألفية',s:'ظهرت في العقد الأول'},
+    {k:'حوسبة سحابية من العقد الثاني فصاعدًا',s:'انتشرت من العقد الثاني'}
+  ];
+  var order=[0,1,2,3,4], placed=[], picks=[];
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+  function build(){
+    placed=[]; picks=shuffle(order);
+    slots.innerHTML=order.map(function(_,i){ return '<div class="slot" data-slot="'+i+'"><span class="n">'+ar(i+1)+'</span><span class="v">— اختر من تحت —</span></div>'; }).join('');
+    pool.innerHTML=picks.map(function(i){ return '<button type="button" data-i="'+i+'">'+items[i].k+'</button>'; }).join('');
+    fb.className='feedback'; fb.innerHTML='';
+    $$('button',pool).forEach(function(b){ b.addEventListener('click',function(){ place(+b.getAttribute('data-i'),b); }); });
+  }
+  function place(i,btn){
+    if(placed.length>=5) return;
+    placed.push(i); btn.classList.add('used');
+    var slot=slots.children[placed.length-1];
+    slot.classList.add('filled');
+    slot.querySelector('.v').textContent=items[i].k;
+    slot.setAttribute('data-got',i);
+    if(placed.length===5) check();
+  }
+  function check(){
+    var ok=true;
+    for(var i=0;i<5;i++){
+      var slot=slots.children[i];
+      var got=+slot.getAttribute('data-got');
+      if(got===i){ slot.classList.add('ok'); } else { slot.classList.add('no'); ok=false; }
+    }
+    if(ok){
+      fb.className='feedback ok show';
+      fb.innerHTML='<b>✅ ترتيب صح!</b> ده نفس ترتيب جدول الكتاب: حواسيب إلكترونية ← حواسب شخصية ← إنترنت تجاري ← هواتف ذكية ← حوسبة سحابية. الفخ الشائع إن حد يقدّم الهواتف الذكية على الإنترنت التجاري، وده غلط.';
+      labDone('tl');
+    }else{
+      fb.className='feedback no show';
+      fb.innerHTML='<b>❌ مش الترتيب الصح.</b> افتكر الترتيب: كل مرحلة جابت جهاز جديد، والحاسب جه قبل الإنترنت، والإنترنت جه قبل الموبايل الذكي. دوس «من الأول» وجرّب تاني.';
+    }
+  }
+  el('tlReset').addEventListener('click',build);
+  build();
+})();
+
+/* ---- معمل ١: قانون مور ---- */
+(function(){
+  var r=el('mooreYears'); if(!r) return;
+  function paint(){
+    var y=+r.value, mult=Math.pow(2,y/2), cnt=Math.round(1000*mult);
+    el('mooreYearsVal').textContent=ar(y);
+    el('mooreMult').textContent='×'+ar(mult>=1000?Math.round(mult):(Math.round(mult*10)/10));
+    el('mooreCount').textContent=ar(cnt.toLocaleString('en-US'));
+    el('mooreDoubles').textContent=ar(Math.floor(y/2));
+    var t='كل سنتين = مضاعفة واحدة.';
+    if(y===0) t='دي نقطة البداية: ١٠٠٠ ترانزستور. حرّك الشريط.';
+    else if(y<6) t='عدّت '+ar(y)+' سنين، يعني مضاعفة واحدة تقريبًا.';
+    else if(y<16) t='عدّت '+ar(y)+' سنة، والعدد بقى '+ar(Math.floor(y/2))+' أضعاف. لاحظ إن النمو بيتسارع، مش خط مستقيم.';
+    else t='بعد '+ar(y)+' سنة بقى العدد '+ar(Math.round(mult))+' ضعف. ده اللي خلى الحاسب يجيب أضعاف القوة في نفس المساحة تقريبًا — ومعاه بدأت صعوبات التصغير اللي في الدرس.';
+    el('mooreNote').textContent=t;
+    if(y>0) labDone('moore');
+  }
+  r.addEventListener('input',paint);
+  paint();
+})();
+
+/* ---- معمل ٢: ترتيب الدواير ---- */
+(function(){
+  var slots=el('nlSlots'),pool=el('nlPool'),fb=el('nlFb');
+  if(!slots||!pool) return;
+  var items=['الذكاء الاصطناعي (AI)','التعلم الآلي (ML)','التعلم العميق (DL)','الذكاء الاصطناعي التوليدي (GenAI)'];
+  var placed=[];
+  function build(){
+    placed=[];
+    slots.innerHTML=[0,1,2,3].map(function(i){ return '<div class="slot" data-slot="'+i+'"><span class="n">'+ar(i+1)+'</span><span class="v">— اختر من تحت —</span></div>'; }).join('');
+    var idx=[0,1,2,3]; for(var i=idx.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t;}
+    pool.innerHTML=idx.map(function(i){ return '<button type="button" data-i="'+i+'">'+items[i]+'</button>'; }).join('');
+    fb.className='feedback'; fb.innerHTML='';
+    $$('button',pool).forEach(function(b){ b.addEventListener('click',function(){
+      if(placed.length>=4) return;
+      var i=+b.getAttribute('data-i'); placed.push(i); b.classList.add('used');
+      var slot=slots.children[placed.length-1];
+      slot.classList.add('filled'); slot.querySelector('.v').textContent=items[i]; slot.setAttribute('data-got',i);
+      if(placed.length===4) check();
+    });});
+  }
+  function check(){
+    var ok=true;
+    for(var i=0;i<4;i++){ var g=+slots.children[i].getAttribute('data-got');
+      if(g===i) slots.children[i].classList.add('ok'); else { slots.children[i].classList.add('no'); ok=false; } }
+    if(ok){
+      fb.className='feedback ok show';
+      fb.innerHTML='<b>✅ صح!</b> من الأوسع للأضيق: الذكاء الاصطناعي ← التعلم الآلي ← التعلم العميق ← التوليدي. وفاكر إن الكتاب بيقول دي علاقة تعليمية مبسطة، مش احتواء صارم في كل حالة.';
+      labDone('nl');
+    }else{
+      fb.className='feedback no show';
+      fb.innerHTML='<b>❌ ترتيب غلط.</b> اسأل نفسك: مين الباب الكبير؟ ده الأول. وبعده الفرع، وبعده الأسلوب جوه الفرع، وبعده اللي بيولّد محتوى جديد.';
+    }
+  }
+  el('nlReset').addEventListener('click',build);
+  build();
+})();
+
+/* ---- معمل ٢: اكتشاف الهلوسة ---- */
+(function(){
+  var pool=el('halPool'),fb=el('halFb'); if(!pool) return;
+  $$('button',pool).forEach(function(b){
+    b.addEventListener('click',function(){
+      var i=+b.getAttribute('data-h');
+      if(i===2){
+        b.classList.add('sel');
+        fb.className='feedback ok show';
+        fb.innerHTML='<b>✅ بالظبط.</b> الجملة التالتة فيها رقم محدد ونسبة ونسبة صفحة ومصدر — وكلها تفاصيل تبدو دقيقة وهي مش مدعومة بأي مصدر. دي الهلوسة: كلام يبدو مقنع لكنه غير صحيح أو غير مدعوم. الطريقة الصح إنك تتحقق من المصدر بنفسك، ولو ملقيتوش تعتبرها غير مؤكدة.';
+        labDone('hal');
+      }else{
+        b.classList.add('sel');
+        fb.className='feedback no show';
+        fb.innerHTML=(i===0
+          ? '<b>❌ الجملة دي صح.</b> ده تعريف الحوسبة السحابية من الدرس نفسه: موارد وتخزين عبر الإنترنت من غير امتلاك الأجهزة.'
+          : '<b>❌ الجملة دي صح كمان.</b> الدرس بيقول إن الحوسبة السحابية انتشرت من العقد الثاني من الألفية فصاعدًا.')+
+          ' جرّب تاني وشوف الجملة اللي فيها أرقام وتفاصيل محددة من غير مصدر.';
+      }
+    });
+  });
+})();
+
+/* ---- معمل ٣: القطاعات ---- */
+(function(){
+  var wrap=el('sectRows'),fb=el('sectFb'); if(!wrap) return;
+  var sectors=['الرعاية الصحية','الزراعة','التصنيع','الخدمات اللوجستية'];
+  var rows=[
+    {t:'تحسين مسارات التوصيل',a:3},
+    {t:'الكشف عن الأمراض من صور الأشعة السينية',a:0},
+    {t:'الكشف عن الآفات والأمراض في المحصول',a:1},
+    {t:'أتمتة فحص جودة المنتج',a:2}
+  ];
+  var correct=0,answered={};
+  wrap.innerHTML=rows.map(function(r,i){
+    return '<div class="sortitem" data-i="'+i+'"><div class="q2">'+r.t+'</div><div class="btns">'+
+      sectors.map(function(s,j){ return '<button type="button" data-j="'+j+'">'+s+'</button>'; }).join('')+
+      '</div><div class="fb"></div></div>';
+  }).join('');
+  $$('.sortitem',wrap).forEach(function(row){
+    var i=+row.getAttribute('data-i');
+    $$('button',row).forEach(function(b){
+      b.addEventListener('click',function(){
+        if(row.classList.contains('done')) return;
+        var j=+b.getAttribute('data-j');
+        var ok=(j===rows[i].a);
+        b.classList.add(ok?'ok':'no');
+        row.classList.add('done');
+        var f=row.querySelector('.fb');
+        f.className='fb show';
+        f.innerHTML=ok?'✓ صح: '+rows[i].t+' ← '+sectors[j]
+          :'✗ غلط. الصح: '+rows[i].t+' ← '+sectors[rows[i].a];
+        if(ok) correct++;
+        if(correct===4){
+          fb.className='feedback ok show';
+          fb.innerHTML='<b>✅ الأربعة صح!</b> احفظ الخريطة: صحة = تشخيص بالصور، زراعة = آفات وحصاد، تصنيع = جودة وصيانة تنبؤية، لوجستية = مسارات توصيل.';
+          labDone('sect');
+        }
+      });
+    });
+  });
+})();
+
+/* ---- معمل ٣: يبرع / حذر ---- */
+(function(){
+  var wrap=el('capRows'),fb=el('capFb'); if(!wrap) return;
+  var rows=[
+    {t:'إيجاد الأنماط في الصور والنصوص وتصنيفها',a:0},
+    {t:'الاستدلال الاحتمالي والتنبؤ من البيانات',a:0},
+    {t:'الأحكام الأخلاقية',a:1},
+    {t:'التعامل مع المعلومات الشخصية والبيانات الحساسة',a:1},
+    {t:'القرارات عالية الأثر وتحديد المسؤولية',a:1},
+    {t:'التعرف على الصور والصوت والنص',a:0}
+  ];
+  var opts=['يبرع فيه','يتطلب الحذر'];
+  var correct=0;
+  wrap.innerHTML=rows.map(function(r,i){
+    return '<div class="sortitem" data-i="'+i+'"><div class="q2">'+r.t+'</div><div class="btns">'+
+      opts.map(function(o,j){ return '<button type="button" data-j="'+j+'">'+o+'</button>'; }).join('')+
+      '</div><div class="fb"></div></div>';
+  }).join('');
+  $$('.sortitem',wrap).forEach(function(row){
+    var i=+row.getAttribute('data-i');
+    $$('button',row).forEach(function(b){
+      b.addEventListener('click',function(){
+        if(row.classList.contains('done')) return;
+        var j=+b.getAttribute('data-j'), ok=(j===rows[i].a);
+        b.classList.add(ok?'ok':'no'); row.classList.add('done');
+        var f=row.querySelector('.fb'); f.className='fb show';
+        f.innerHTML=ok?'✓ صح':('✗ غلط — الصح: '+opts[rows[i].a]);
+        if(ok) correct++;
+        if(correct===6){
+          fb.className='feedback ok show';
+          fb.innerHTML='<b>✅ كله صح!</b> القاعدة: النظام بارع في الأنماط والتعرف والتنبؤ، والحذر بيبدأ عند الأخلاق والخصوصية والقرارات اللي بتأثر في الناس.';
+          labDone('cap');
+        }
+      });
+    });
+  });
+})();
+
+/* ---- معمل ٤: محاكي التحيز ---- */
+(function(){
+  var r=el('biasShare'); if(!r) return;
+  function paint(){
+    var s=+r.value;
+    var a=Math.round(55+40*(s/100));
+    var b=Math.round(55+40*((100-s)/100));
+    var gap=Math.abs(a-b);
+    el('biasShareVal').textContent=ar(s)+'٪';
+    el('accA').textContent=ar(a)+'٪';
+    el('accB').textContent=ar(b)+'٪';
+    el('barA').style.width=a+'%';
+    el('barB').style.width=b+'%';
+    el('accGap').textContent=ar(gap)+' نقطة';
+    var m;
+    if(gap<=5) m='البيانات متوازنة، فالدقة قريبة من بعضها. لاحظ إن «العدالة» هنا مش معناها إن النظام مثالي، معناها إن مفيش فرق كبير بين المجموعتين.';
+    else if(gap<=20) m='بدأ يظهر فرق واضح. النظام أدق مع المجموعة اللي عندها صور أكتر، وأضعف مع التانية — وده أول التحيز.';
+    else m='فرق كبير! النظام شغال كويس مع مجموعة وضعيف مع التانية، رغم إنه «نفس النظام». ده اللي بيحصل لما بيانات التدريب تبقى غير ممثلة، وهو سبب غير عادل للنتيجة.';
+    el('biasMsg').textContent=m;
+    if(s!==90) labDone('bias');
+  }
+  r.addEventListener('input',paint);
+  var bb=el('biasBalance');
+  if(bb) bb.addEventListener('click',function(){ r.value=50; paint(); });
+  paint();
+})();
+
+/* ---- معمل ٤: المبادئ ---- */
+(function(){
+  var wrap=el('prinRows'),fb=el('prinFb'); if(!wrap) return;
+  var names=['العدالة','الشفافية','حماية الخصوصية','المساءلة'];
+  var rows=[
+    {t:'عدم التمييز ظلمًا ضد أي شخص أو مجموعة بعينها',a:0},
+    {t:'إتاحة معلومات واضحة عن النظام وعملية اتخاذ القرار وحدوده',a:1},
+    {t:'التعامل مع المعلومات الشخصية بشكل مناسب وحمايتها',a:2},
+    {t:'تحديد الجهات المسؤولة عن النتيجة وإمكان محاسبتها',a:3}
+  ];
+  var correct=0;
+  wrap.innerHTML=rows.map(function(r,i){
+    return '<div class="sortitem" data-i="'+i+'"><div class="q2">'+r.t+'</div><div class="btns">'+
+      names.map(function(n,j){ return '<button type="button" data-j="'+j+'">'+n+'</button>'; }).join('')+
+      '</div><div class="fb"></div></div>';
+  }).join('');
+  $$('.sortitem',wrap).forEach(function(row){
+    var i=+row.getAttribute('data-i');
+    $$('button',row).forEach(function(b){
+      b.addEventListener('click',function(){
+        if(row.classList.contains('done')) return;
+        var j=+b.getAttribute('data-j'), ok=(j===rows[i].a);
+        b.classList.add(ok?'ok':'no'); row.classList.add('done');
+        var f=row.querySelector('.fb'); f.className='fb show';
+        f.innerHTML=ok?'✓ صح':('✗ غلط — الصح: '+names[rows[i].a]);
+        if(ok) correct++;
+        if(correct===4){
+          fb.className='feedback ok show';
+          fb.innerHTML='<b>✅ الأربعة صح!</b> وافتكر الفرق: XAI بيفسّر ليه القرار حصل، والمساءلة بتحدد مين يتحاسب.';
+          labDone('prin');
+        }
+      });
+    });
+  });
+})();
+
+/* ============================================================
+   بنك الأسئلة
+   ============================================================ */
+var LV=['','فهم','تطبيق','امتحان','فخ'];
+var SRC={book:'من كتاب الوزارة',prop:'مقترح على النمط'};
+var LN=['','الدرس ١-١','الدرس ١-٢','الدرس ١-٣','الدرس ١-٤'];
+var filters={lesson:'all',type:'all',level:'all',src:'all',q:'',round:null,wrongOnly:false};
+
+/* --- تطبيع النص العربي --- */
+function normAr(s){
+  s=String(s||'').toLowerCase();
+  s=s.replace(/[٠-٩]/g,function(c){return String('٠١٢٣٤٥٦٧٨٩'.indexOf(c));});
+  s=s.replace(/[ً-ٰٟـ]/g,'');
+  s=s.replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+  s=s.replace(/[^a-z0-9\u0600-\u06FF\s]/g,' ');
+  s=s.split(/\s+/).filter(Boolean).map(function(w){
+    if(w.indexOf('وال')===0&&w.length>5) w=w.slice(1);
+    if(w.indexOf('ال')===0&&w.length>4) w=w.slice(2);
+    return w;
+  }).join(' ');
+  return ' '+s+' ';
+}
+function hasAny(hay,alts){
+  for(var i=0;i<alts.length;i++){
+    var k=normAr(alts[i]).trim();
+    if(k&&hay.indexOf(k)>-1) return true;
+  }
+  return false;
+}
+function gradeEssay(text,item){
+  var hay=normAr(text);
+  var keys=item.keys||[], rubric=item.rubric||[];
+  var n=keys.length||1, hits=0, rows=[];
+  for(var i=0;i<keys.length;i++){
+    var ok=hasAny(hay,keys[i]);
+    if(ok) hits++;
+    rows.push({ok:ok,txt:rubric[i]||('نقطة '+(i+1))});
+  }
+  var pens=[];
+  (item.traps||[]).forEach(function(t){
+    if(hasAny(hay,[t[0]])) pens.push(t[1]);
+  });
+  var pct=Math.round(hits/n*100);
+  if(pens.length) pct=Math.max(0,Math.round((hits-pens.length)/n*100));
+  return {pct:pct,hits:hits,n:n,rows:rows,pens:pens};
+}
+
+/* --- بناء الكروت --- */
+
+function badge(txt,cls){ return '<span class="badge '+cls+'">'+txt+'</span>'; }
+
+function buildCard(item,idx){
+  var d=document.createElement('article');
+  d.className='qcard';
+  d.id='qc'+idx;
+  d.setAttribute('data-idx',idx);
+  d.setAttribute('data-lesson',item.l);
+  d.setAttribute('data-type',item.t);
+  d.setAttribute('data-level',item.lv);
+  d.setAttribute('data-src',item.src);
+  var meta='<div class="qhead"><span class="qnum">سؤال '+ar(idx+1)+'</span>'+
+    badge(LN[item.l],'b-lesson')+
+    badge(item.t==='mcq'?'اختيار من متعدد':'مقالي ✍️',item.t==='mcq'?'b-type':'b-essay')+
+    badge(LV[item.lv],'b-l'+item.lv)+
+    badge(SRC[item.src]||'',item.src==='book'?'b-book':'b-prop')+'</div>';
+  var body='<div class="qtext">'+item.q+'</div>';
+  if(item.t==='mcq'){
+    body+='<div class="opts">'+item.opts.map(function(o,i){
+      return '<button class="opt" type="button" data-i="'+i+'"><span class="ltr">'+'أبجد'[i]+'</span><span>'+o+'</span></button>';
+    }).join('')+'</div><div class="explain"></div>';
+  }else{
+    body+='<textarea placeholder="اكتب إجابتك هنا بكلماتك… نقاط مرقّمة، وسمّي كل مفهوم باسمه. المصطلح الإنجليزي مقبول، والعامية مقبولة." aria-label="مساحة كتابة الإجابة المقالية"></textarea>'+
+      '<div class="tools"><button class="btn small grade" type="button">صحّح إجابتي ✍️</button>'+
+      '<span class="hintline">التصحيح بيدور على النقاط الأساسية في كلامك. اكتب المفاهيم بأسمائها.</span></div>'+
+      '<div class="gradebox" aria-live="polite"></div>'+
+      '<div class="trapbox"></div>'+
+      '<div class="model"><h5>الإجابة النموذجية</h5><p>'+item.model+'</p></div>';
+  }
+  d.innerHTML=meta+body;
+  return d;
+}
+
+var listEl=el('qlist');
+Q.forEach(function(item,idx){ listEl.appendChild(buildCard(item,idx)); });
+
+/* --- تفاعل MCQ --- */
+Q.forEach(function(item,idx){
+  if(item.t!=='mcq') return;
+  var card=el('qc'+idx), explain=$('.explain',card);
+  var saved=state.answers[idx];
+  function apply(choice){
+    $$('.opt',card).forEach(function(b,j){
+      b.disabled=true;
+      if(j===item.a) b.classList.add('right');
+      else if(j===choice) b.classList.add('wrong');
+    });
+    explain.className='explain show';
+    var ok=(choice===item.a);
+    explain.innerHTML='<b style="color:'+(ok?'var(--good)':'var(--bad)')+'">'+(ok?'✅ صح! ':'❌ مش دي. ')+'</b>'+
+      '<div class="why-opt">'+item.why+'</div>'+
+      '<div style="margin-top:8px"><button class="btn ghost small retry" type="button">جرّب تاني 🔁</button></div>';
+    card.classList.toggle('done',ok);
+    card.classList.toggle('wrongdone',!ok);
+    var rb=$('.retry',explain);
+    if(rb) rb.addEventListener('click',function(){
+      $$('.opt',card).forEach(function(b){ b.disabled=false; b.classList.remove('right','wrong'); });
+      explain.className='explain';
+      card.classList.remove('done','wrongdone');
+      delete state.answers[idx]; save(); paintProgress(); paintShowing();
+    });
+    state.answers[idx]={done:true,ok:ok,pick:choice};
+    save(); paintProgress(); paintShowing();
+  }
+  $$('.opt',card).forEach(function(b){
+    b.addEventListener('click',function(){ apply(+b.getAttribute('data-i')); });
+  });
+  if(saved&&saved.done) apply(saved.pick);
+});
+
+/* --- تفاعل المقالي --- */
+Q.forEach(function(item,idx){
+  if(item.t!=='essay') return;
+  var card=el('qc'+idx), ta=$('textarea',card), btn=$('.grade',card),
+      box=$('.gradebox',card), model=$('.model',card), trap=$('.trapbox',card);
+  function render(res){
+    var cls=res.pct>=100?'full':(res.pct>=50?'part':'miss');
+    var verdict=res.pct>=100?'✅ تمام! جبت كل النقاط'
+      :(res.pct>=70?'🌗 قريب جدًا — ناقصك نقطة أو نقطتين'
+      :(res.pct>=40?'🔁 بداية كويسة، بس ناقصك نقاط مهمة':'❌ لسه، أهم النقاط مش باينة في إجابتك'));
+    var lis=res.rows.map(function(r){
+      return r.ok?'<li class="hit">✓ '+r.txt+'</li>':'<li class="miss">✗ ناقصك: '+r.txt+'</li>';
+    }).join('');
+    box.className='gradebox show '+cls;
+    box.innerHTML='<span class="gscore">'+verdict+' — '+ar(res.pct)+'٪</span>'+
+      '<ul>'+lis+'</ul>'+
+      '<p style="margin:8px 0 0;color:var(--muted)">الدرجة محسوبة على '+ar(res.n)+' نقاط أساسية. عدّل إجابتك ودوس «صحّح تاني» لحد ما توصل ١٠٠٪.</p>';
+    if(res.pens.length){
+      trap.className='trapbox show';
+      trap.innerHTML='<b>⚠️ خصم — وقعت في مفهوم خاطئ:</b><ul style="margin:6px 0 0;padding-inline-start:20px">'+
+        res.pens.map(function(p){return '<li>'+p+'</li>';}).join('')+'</ul>';
+    }else{ trap.className='trapbox'; trap.innerHTML=''; }
+    model.classList.add('show');
+    btn.textContent='صحّح تاني بعد التعديل ✍️';
+    card.classList.toggle('done',res.pct>=100);
+    card.classList.toggle('wrongdone',res.pct<100);
+  }
+  btn.addEventListener('click',function(){
+    var txt=ta.value.trim();
+    if(txt.split(/\s+/).filter(Boolean).length<3){
+      box.className='gradebox show miss';
+      box.innerHTML='<span class="gscore">✍️ اكتب إجابتك الأول</span><p style="margin:4px 0 0">المساحة فاضية أو قصيرة جدًا، فمفيش حاجة تتصحح. اكتب بكلماتك وبعدها دوس «صحّح إجابتي».</p>';
+      ta.focus(); return;
+    }
+    var res=gradeEssay(txt,item);
+    render(res);
+    state.answers[idx]={done:true,pct:res.pct,txt:txt};
+    save(); paintProgress(); paintShowing();
+  });
+  var saved=state.answers[idx];
+  if(saved&&saved.done){
+    ta.value=saved.txt||'';
+    render(gradeEssay(ta.value,item));
+  }
+});
+
+/* --- الفلاتر --- */
+function chipGroup(id,key){
+  var g=el(id); if(!g) return;
+  $$('.chipbtn',g).forEach(function(b){
+    b.addEventListener('click',function(){
+      $$('.chipbtn',g).forEach(function(x){ x.classList.remove('sel'); });
+      b.classList.add('sel');
+      filters[key]=b.getAttribute('data-f');
+      filters.round=null; filters.wrongOnly=false;
+      paintList();
+    });
+  });
+}
+chipGroup('fLesson','lesson');
+chipGroup('fType','type');
+chipGroup('fLevel','level');
+chipGroup('fSrc','src');
+
+var searchEl=el('qSearch');
+if(searchEl) searchEl.addEventListener('input',function(){ filters.q=searchEl.value.trim(); paintList(); });
+
+var btnClear=el('btnClearFilters');
+if(btnClear) btnClear.addEventListener('click',function(){
+  filters={lesson:'all',type:'all',level:'all',src:'all',q:'',round:null,wrongOnly:false};
+  if(searchEl) searchEl.value='';
+  [['fLesson','lesson'],['fType','type'],['fLevel','level'],['fSrc','src']].forEach(function(p){
+    var g=el(p[0]); if(!g) return;
+    $$('.chipbtn',g).forEach(function(b,i){ b.classList.toggle('sel',i===0); });
+  });
+  paintList();
+});
+
+var btnRandom=el('btnRandom');
+if(btnRandom) btnRandom.addEventListener('click',function(){
+  var pool=Q.map(function(_,i){return i;});
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
+  filters.round=pool.slice(0,10);
+  filters.wrongOnly=false;
+  paintList();
+  var qb=el('qbank'); if(qb) qb.scrollIntoView({behavior:'smooth'});
+});
+
+var btnWrong=el('btnWrong');
+if(btnWrong) btnWrong.addEventListener('click',function(){
+  filters.wrongOnly=true; filters.round=null; paintList();
+});
+
+function isWrong(idx){
+  var a=state.answers[idx];
+  if(!a||!a.done) return false;
+  var it=Q[idx];
+  if(it.t==='mcq') return !a.ok;
+  return !(a.pct>=100);
+}
+function matches(item,idx){
+  if(filters.round && filters.round.indexOf(idx)<0) return false;
+  if(filters.wrongOnly && !isWrong(idx)) return false;
+  if(filters.lesson!=='all' && String(item.l)!==filters.lesson) return false;
+  if(filters.type!=='all' && item.t!==filters.type) return false;
+  if(filters.level!=='all' && String(item.lv)!==filters.level) return false;
+  if(filters.src!=='all' && item.src!==filters.src) return false;
+  if(filters.q){
+    var hay=(item.q+' '+(item.opts?item.opts.join(' '):'')+' '+(item.model||'')).toLowerCase();
+    if(hay.indexOf(filters.q.toLowerCase())<0) return false;
+  }
+  return true;
+}
+function paintList(){
+  var shown=0;
+  Q.forEach(function(item,idx){
+    var card=el('qc'+idx); if(!card) return;
+    var ok=matches(item,idx);
+    card.style.display=ok?'':'none';
+    if(ok) shown++;
+  });
+  paintShowing(shown);
+}
+function paintShowing(shown){
+  var s=el('showing'); if(!s) return;
+  if(typeof shown!=='number'){ shown=Q.filter(function(it,i){return matches(it,i);}).length; }
+  var extra='';
+  if(filters.round) extra=' — دي جولة عشوائية من ١٠ أسئلة، اضغط «مسح الفلاتر» للرجوع للكل.';
+  if(filters.wrongOnly) extra=' — دي الأسئلة اللي محتاجة مراجعة.';
+  s.innerHTML='بتشوف <b>'+ar(shown)+'</b> من '+ar(Q.length)+' سؤال'+extra;
+  var em=el('qempty'); if(em) em.style.display=shown===0?'block':'none';
+}
+
+/* --- مسح الكل --- */
+var resetBtn=el('resetAll');
+if(resetBtn) resetBtn.addEventListener('click',function(){
+  if(!resetBtn.dataset.armed){
+    resetBtn.dataset.armed='1';
+    resetBtn.textContent='متأكد؟ دوس تاني للمسح';
+    setTimeout(function(){ if(resetBtn){ resetBtn.dataset.armed=''; resetBtn.textContent='مسح كل التقدم والإجابات'; } },4000);
+    return;
+  }
+  state={lessons:{},labs:{},answers:{}};
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  window.location.reload();
+});
+
+/* --- تشغيل --- */
+paintSave();
+paintProgress();
+paintList();
+
+/* خطّاف تشخيص بسيط (مش بيأثر على حاجة) */
+window.__u1={gradeEssay:gradeEssay,normAr:normAr,getState:function(){return state;},Q:Q};
+})();
+
+</script>
+</body>
+</html>
